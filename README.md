@@ -22,7 +22,7 @@ bash reproduce.sh --analysis-only
 bash reproduce.sh
 
 # Build the paper (IEEE conference template)
-pdflatex main.tex && pdflatex main.tex
+pdflatex paper.tex && pdflatex paper.tex
 ```
 
 `reproduce.sh` stops with a clear message if a tool is missing. Run it from the folder that contains it.
@@ -63,7 +63,9 @@ exactly (24 of 24 kernel/level pairs at `-O2` and `-O3`).
 | `make_figures.py` | Regenerates every paper figure (`chart_*.png`) and prints the numbers quoted in the text into `verification.txt` |
 | `test_main.c`, `validate.sh` | Functional validation: all kernels run with fixed inputs at every level; all 15 outputs must be identical |
 | `val/` | The 15 saved validation outputs (`<target>_<level>.txt`); the executables are not kept (`validate.sh` rebuilds them) |
-| `main.tex` | The paper (IEEEtran, double column) |
+| `paper.tex` | The paper (IEEEtran, double column) |
+| `A_Static_Comparison_of_GCC_Generated_RV64_and_x86_64_Code_Across_Optimization_Levels.pdf` | The final paper as a PDF (IEEE format, 6 pages) |
+| `A_Static_Comparison_of_GCC_Generated_RV64_and_x86_64_Code_Across_Optimization_Levels.pdf` | The final paper as a PDF (IEEE format, 6 pages) |
 
 ## Where each paper table and figure comes from
 
@@ -92,7 +94,7 @@ exactly (24 of 24 kernel/level pairs at `-O2` and `-O3`).
 An AI assistant (Claude, by Anthropic) was used during this project for the following:
 
 - Reviewing the draft paper against the result data and the grading rubric, and listing errors and formatting issues.
-- Correcting LaTeX and wording in `main.tex` (figures, references, Related Work section, page-length trimming).
+- Correcting LaTeX and wording in `paper.tex` (figures, references, Related Work section, page-length trimming).
 - Writing the helper scripts `make_figures.py`, `build_summary_extra.py`, `ablation_x86_novec.sh/.py` and `reproduce.sh`.
 - Drafting the first versions of this README and of the responsibilities file. The team then reviewed and edited both files and is responsible for their content.
 

@@ -23,4 +23,4 @@ rm -f chart_count.png chart_size.png          # old-style charts written by summ
 if [ "$MODE" != "--analysis-only" ]; then
   echo "== 7/7 functional validation (must print 1)"; bash validate.sh
 fi
-echo "Done. Build the paper with:  pdflatex main.tex && pdflatex main.tex"
+echo "Done. Build the paper with:  pdflatex paper.tex && pdflatex paper.tex"

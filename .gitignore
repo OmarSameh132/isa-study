@@ -5,3 +5,5 @@
 *.blg
 val/*
 !val/*.txt
+paper.pdf
+paper.pdf
