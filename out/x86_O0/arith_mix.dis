@@ -1,0 +1,54 @@
+
+out/x86_O0/arith_mix.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.arith_mix:
+
+0000000000000000 <arith_mix>:
+   0:	push   rbp
+   1:	mov    rbp,rsp
+   4:	mov    QWORD PTR [rbp-0x18],rdi
+   8:	mov    QWORD PTR [rbp-0x20],rsi
+   c:	mov    QWORD PTR [rbp-0x28],rdx
+  10:	mov    rax,QWORD PTR [rbp-0x18]
+  14:	imul   rax,QWORD PTR [rbp-0x20]
+  19:	mov    rdx,rax
+  1c:	mov    rax,QWORD PTR [rbp-0x28]
+  20:	add    rax,rdx
+  23:	mov    QWORD PTR [rbp-0x8],rax
+  27:	mov    rax,QWORD PTR [rbp-0x8]
+  2b:	shl    rax,0x7
+  2f:	mov    rdx,rax
+  32:	mov    rax,QWORD PTR [rbp-0x8]
+  36:	shr    rax,0x3
+  3a:	or     rax,rdx
+  3d:	xor    QWORD PTR [rbp-0x8],rax
+  41:	mov    rcx,QWORD PTR [rbp-0x8]
+  45:	movabs rdx,0x2492492492492493
+  4f:	mov    rax,rcx
+  52:	mul    rdx
+  55:	mov    rax,rcx
+  58:	sub    rax,rdx
+  5b:	shr    rax,1
+  5e:	add    rax,rdx
+  61:	shr    rax,0x2
+  65:	mov    rsi,rax
+  68:	mov    rcx,QWORD PTR [rbp-0x20]
+  6c:	movabs rdx,0x4ec4ec4ec4ec4ec5
+  76:	mov    rax,rcx
+  79:	mul    rdx
+  7c:	shr    rdx,0x2
+  80:	mov    rax,rdx
+  83:	add    rax,rax
+  86:	add    rax,rdx
+  89:	shl    rax,0x2
+  8d:	add    rax,rdx
+  90:	sub    rcx,rax
+  93:	mov    rdx,rcx
+  96:	lea    rax,[rsi+rdx*1]
+  9a:	mov    QWORD PTR [rbp-0x8],rax
+  9e:	movabs rdx,0x123456789abcdef0
+  a8:	mov    rax,QWORD PTR [rbp-0x8]
+  ac:	add    rax,rdx
+  af:	pop    rbp
+  b0:	ret

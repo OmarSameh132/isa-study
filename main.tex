@@ -1,0 +1,286 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\renewcommand{\topfraction}{0.95}
+\setcounter{topnumber}{3}
+\renewcommand{\dbltopfraction}{0.88}
+\renewcommand{\textfraction}{0.10}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
+\graphicspath{{./}{isa-study/}}   % works whether main.tex sits next to the PNGs or one level above
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+% ---- shorthand --------------------------------------------------------------
+\newcommand{\opt}[1]{\texttt{-O#1}}
+\newcommand{\rvg}{RV64G}
+\newcommand{\rvgc}{RV64GC}
+\newcommand{\xs}{x86-64}
+\newcommand{\bench}[1]{\texttt{#1}}
+
+\begin{document}
+
+\title{A Static Comparison of GCC-Generated RV64 and x86-64 Code Across Optimization Levels}
+
+\author{\IEEEauthorblockN{Mohamed Mossad, Omar Mohamed, Adham Othman,\\ Marwan Mostafa, and Mohamed Bedir}
+\IEEEauthorblockA{Department of Electronics and Communication Engineering\\
+Nile University -- Computer Organization, Fall 2026\\
+M.Mossad1761@nu.edu.eg, O.sameh2446@nu.edu.eg, a.ahmed2465@nu.edu.eg,\\
+m.mostafa2464@nu.edu.eg, m.saad2443@nu.edu.eg}}
+
+\maketitle
+
+\begin{abstract}
+The code a compiler emits depends on both the optimization level and the instruction set architecture (ISA) it targets. This paper compares the machine code produced by GCC~13.3 for \xs{} and for two RISC-V variants, \rvg{} (fixed 32-bit encoding) and \rvgc{} (with 16-bit compressed instructions). Twelve identical C kernels covering arithmetic, loops, branching, arrays and function calls are compiled at \opt{0}, \opt{1}, \opt{2}, \opt{3} and \opt{s} with matched flags, giving 180 object files. For each file we measure static instruction count, \texttt{.text} size and instruction mix, and we trace the largest differences back to individual instructions. Optimization removes about half of the instructions of unoptimized code on RISC-V and about 40\% on \xs{} (at \opt{1} and \opt{2}), and at \opt{1} and \opt{2} the two ISAs need almost the same number of instructions (geometric-mean ratio 1.03). The ISAs differ more in bytes: \rvg{} is 33--75\% larger than \xs{} at every level except \opt{3}, whereas \rvgc{} is 11--36\% smaller at \opt{1} to \opt{3} but 5--15\% larger at \opt{0} and \opt{s}. The differences trace to encoding length, the absence of memory operands and rich addressing modes in RISC-V, fused compare-and-branch, 64-bit constant construction, callee-saved register usage, and target-specific compiler choices such as SSE2 auto-vectorization at \opt{3} (confirmed by disabling it) and hardware division on RISC-V.
+\end{abstract}
+
+\begin{IEEEkeywords}
+instruction set architecture, RISC-V, x86-64, GCC, compiler optimization, code size, instruction mix
+\end{IEEEkeywords}
+
+%=============================================================================
+\section{Introduction}
+%=============================================================================
+An ISA fixes what a compiler may emit, and the compiler decides how well that freedom is used, so specifications alone say little about the code that programs actually run. RISC-V is an open, modular load/store ISA with a regular encoding~\cite{waterman2016, riscv2019}; x86-64 is a long-established variable-length ISA with memory operands, flags and rich addressing modes~\cite{intel2016}. How these design choices appear in compiled code, and how that changes from \opt{0} to \opt{3} or size-oriented \opt{s}~\cite{gccmanual}, is not obvious.
+
+One GCC version compiles the same twelve C kernels for \xs{}, \rvg{} and \rvgc{} at five optimization levels. We measure static instruction count, code size and instruction mix, and read the assembly to explain the largest differences through ISA characteristics (encoding length, registers, load/store versus memory operands, addressing modes, branching) and target-specific compiler decisions. We ask:
+\begin{itemize}
+\item \textbf{RQ1.} How do instruction count, code size and instruction mix change with the optimization level on each ISA?
+\item \textbf{RQ2.} How do RV64 and \xs{} compare with each other at the same level?
+\item \textbf{RQ3.} Which ISA features and compiler decisions explain the observed differences?
+\end{itemize}
+
+Our contributions are a reproducible, functionally validated build-and-analysis pipeline, a quantitative comparison across levels (including per-kernel ratios and results without one outlier kernel), and an instruction-level explanation tied to the ISA features above.
+
+%=============================================================================
+\section{Related Work}
+%=============================================================================
+Blem et al.~\cite{blem2013} found that on contemporary ARM and x86 cores the microarchitecture matters more than the ISA for performance and energy. Celio et al.~\cite{celio2016} compared dynamic RV64G/RV64GC and \xs{} execution on SPEC CPU2006 and argued that macro-op fusion avoids ISA bloat. Code density has been compared across many ISAs~\cite{weaver2009}; the RISC-V compressed extension and ways to shrink compressed code are studied in~\cite{waterman2011, li2019}, and~\cite{erhardt2022} survey ISAs through the object size of small functions. Blackmore et al.~\cite{blackmore2017} show that the best GCC flags depend on the target. These studies differ in compiler, flags, benchmarks and ISA subset, so their numbers are hard to compare. We complement them with a controlled static comparison of GCC-generated RV64G, RV64GC and \xs{} object code across five optimization levels, trace the differences to individual instructions, and test the main compiler-side explanation (vectorization) by ablation.
+
+%=============================================================================
+\section{ISA Background}
+%=============================================================================
+\textbf{Encoding.} \xs{} instructions are 1--15 bytes long (prefixes, opcode, ModR/M, SIB, displacement, immediate)~\cite{intel2016}. RISC-V base instructions are 32 bits; the C extension adds 16-bit forms (e.g., \texttt{c.addi}, \texttt{c.lw}, \texttt{c.mv}) many of which restrict the registers or immediates they accept~\cite{riscv2019, rvc2015}. \rvg{} is the IMAFD combination and \rvgc{} adds C~\cite{riscv2019}.
+
+\textbf{Registers.} \xs{} has 16 general-purpose registers (six callee-saved in the System~V ABI~\cite{amd64abi}); RISC-V has 32, of which twelve (\texttt{s0}--\texttt{s11}) are callee-saved, and \texttt{ra} holds the return address~\cite{riscvpsabi}.
+
+\textbf{Memory access and addressing.} RISC-V is load/store: only loads and stores touch memory, and they support base + 12-bit immediate only, so scaling and indexing need separate shift and add instructions (Zba, which is not part of G or GC, adds \texttt{sh$n$add})~\cite{riscv2019}. \xs{} allows a memory operand in most ALU instructions, has implicit stack operations (\texttt{push}, \texttt{pop}, \texttt{call}, \texttt{ret}) and supports base + index$\times$scale + displacement, which \texttt{lea} can compute without a memory access~\cite{intel2016}.
+
+\textbf{Branching.} \xs{} ALU instructions set flags, and \texttt{cmp}/\texttt{test} + \texttt{jcc} form a conditional branch~\cite{intel2016}. RISC-V has no flags: compare-and-branch is one instruction (\texttt{beq}, \texttt{blt}, \dots) with $\pm$4\,KiB reach, and \texttt{jal}/\texttt{jalr} write the return address to a register~\cite{riscv2019}.
+
+%=============================================================================
+\section{Methodology}
+%=============================================================================
+\subsection{Toolchain and compilation settings}
+{\raggedright All code is compiled with GCC 13.3.0 (Ubuntu 24.04)~\cite{gccmanual}, natively for \xs{} and with \texttt{riscv64-linux-gnu-gcc} for RISC-V, using \texttt{-std=gnu11}, \texttt{-c} and \opt{0}, \opt{1}, \opt{2}, \opt{3} or \opt{s}. To remove noise, all targets use \texttt{-fno-asynchronous-unwind-tables}, \texttt{-fno-stack-protector}, \texttt{-fno-stack-clash-protection}, \texttt{-fno-pic -fno-pie}, \texttt{-U\_FORTIFY\_SOURCE}, \texttt{-ffunction-sections} and \texttt{-falign-functions=1 -falign-loops=1 -falign-jumps=1 -falign-labels=1} (no alignment padding). \xs{} uses \texttt{-march=x86-64} (baseline, including SSE2) and \texttt{-fcf-protection=none}; RISC-V uses \texttt{-march=rv64g} or \texttt{rv64gc} with \texttt{-mabi=lp64d}, and no vector (V) or bit-manipulation (Zb*) extension. No \texttt{-mtune} option is given, so each back end's default tuning applies~\cite{blackmore2017}.\par}
+
+\subsection{Benchmark kernels}
+Twelve small single-function C kernels each stress one feature: arithmetic (\bench{arith\_mix}: 64-bit multiply, shifts, $/7$, $\%13$ and a 64-bit constant; \bench{ifelse\_chain}: chained comparisons and $/3$), branching (\bench{switch\_case}: dense 9-way \texttt{switch}; \bench{bitcount} and \bench{collatz}: data-dependent loops and branches), arrays and loops (\bench{array\_sum}, \bench{dot\_product}, \bench{vec\_add} with \texttt{restrict}, \bench{sum2d}, \bench{bubble\_sort}), and calls (\bench{call\_chain}: leaf calls with one non-inlined call; \bench{fib}: recursion). A difference in generated code can thus be attributed to a specific construct.
+
+\subsection{Measurement}
+Each object file is disassembled with \texttt{objdump -d} (Intel syntax for \xs{}; \texttt{-M no-aliases} for RISC-V so that pseudo-instructions such as \texttt{li} and \texttt{ret} appear as the real instructions). A Python script parses the listing and assigns every instruction to one of eleven categories: \emph{alu}, \emph{load}, \emph{store}, \emph{alu\_mem} (\xs{} ALU instruction with a memory operand), \emph{compare} (\xs{} \texttt{cmp}/\texttt{test}), \emph{branch} (conditional), \emph{jump} (\texttt{jmp}, \texttt{call}, \texttt{ret}, \texttt{jal}, \texttt{jalr}), \emph{move\_imm} (register copies and constant materialization, including \texttt{lui} and \texttt{auipc}), \emph{stack} (\texttt{push}, \texttt{pop}, \texttt{leave}), \emph{vector} (any SSE instruction), and \emph{other}. No-ops are not counted as instructions, but their bytes stay in \texttt{.text} (16\,B in \rvg{}, 8\,B in \rvgc{} and 4\,B in \xs{}, all at \opt{0} only). Code size is the sum of all \texttt{.text*} sections reported by \texttt{size -A}; read-only data (jump tables) is reported separately and excluded. Compressed RISC-V instructions are identified by the \texttt{c.} prefix; instruction lengths come from consecutive addresses, and from the section size for the last instruction of a function.
+
+Counts and sizes are \emph{static}: instructions present in the object file, not executed. To compare ISAs across kernels we use the geometric mean of per-kernel ratios,
+\begin{equation}
+R(l)=\Big(\prod_{b=1}^{12}\frac{m_b^{\mathrm{RV},l}}{m_b^{x86,l}}\Big)^{1/12},
+\end{equation}
+where $m$ is instruction count or \texttt{.text} bytes of kernel $b$ at level $l$. Totals summed over kernels are also given but are dominated by the largest kernel (Section~\ref{sec:totals}).
+
+\subsection{Functional validation}
+A driver program calls all kernels with fixed inputs. It was built at all five levels for the three configurations (15 binaries, same levels but without the noise-removal flags): \xs{} with \texttt{-fsanitize=undefined}, RISC-V as static binaries under QEMU user-mode emulation. All 15 outputs are byte-identical (one distinct MD5 sum), so the code differences are not caused by miscompilation or undefined behavior.
+
+%=============================================================================
+\section{Results}
+%=============================================================================
+\subsection{Totals across the twelve kernels}
+\label{sec:totals}
+Table~\ref{tab:totals} and Fig.~\ref{fig:totals} give the instruction count and code size summed over all kernels. Two features stand out. First, \opt{0} is far larger than \opt{1}, and \opt{s} is the smallest on all three targets. Second, the totals are \emph{not} monotonic: \opt{2} and \opt{3} are larger than \opt{1}, even though they enable more optimizations. The cause is a single kernel: at \opt{2} and \opt{3} GCC inlines the recursion of \bench{fib} into itself, growing it from 18--22 instructions at \opt{1} to 280--309 on every target. It alone is 52--65\% of the \opt{2}/\opt{3} instruction totals and 60--70\% of the \opt{2} bytes (Fig.~\ref{fig:bench}).
+
+Without \bench{fib} (Fig.~\ref{fig:nofib}) the picture is the expected one: instruction counts fall from \opt{0} to \opt{1} to \opt{2} on both ISAs (RISC-V: 426, 202, 169; \xs{}: 353, 202, 170), RISC-V stays flat at \opt{3} (172), and \xs{} rises to 279 at \opt{3}. We discuss that rise in Section~\ref{sec:o3}.
+
+\begin{table}[t]
+\caption{Static totals over all 12 kernels: instruction count (N), \texttt{.text} bytes (B), and average bytes per instruction (B/I). \rvg{} and \rvgc{} have the same N.}
+\label{tab:totals}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{N} & \multicolumn{3}{c}{B} & \multicolumn{2}{c}{B/I} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-8}
+Level & \xs{} & RV64 & \xs{} & \rvg{} & \rvgc{} & \xs{} & \rvgc{} \\
+\midrule
+\opt{0} & 375 & 456 & 1328 & 1840 & 1332 & 3.54 & 2.92 \\
+\opt{1} & 220 & 224 & 694 & 896 & 582 & 3.15 & 2.60 \\
+\opt{2} & 479 & 457 & 1756 & 1828 & 1154 & 3.67 & 2.53 \\
+\opt{3} & 578 & 452 & 2092 & 1808 & 1146 & 3.62 & 2.54 \\
+\opt{s} & 164 & 192 & 457 & 768 & 512 & 2.79 & 2.67 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.80\textwidth]{chart_totals.png}
+\caption{Total instruction count (a) and \texttt{.text} size (b) over all twelve kernels. \rvg{} and \rvgc{} coincide in (a). The rise at \opt{2} and \opt{3} is caused by recursive inlining of \bench{fib}.}
+\label{fig:totals}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.70\textwidth]{chart_bench_O2.png}
+\caption{Instruction count per kernel at \opt{2} (axis cut at 40; the label above \bench{fib} gives its x86-64 / RV64G / RV64GC counts). All other kernels have 6--24 instructions.}
+\label{fig:bench}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.80\textwidth]{chart_totals_nofib.png}
+\caption{Same totals as Fig.~\ref{fig:totals} without \bench{fib} (11 kernels). The remaining peak at \opt{3} is \xs{}-specific (auto-vectorization).}
+\label{fig:nofib}
+\end{figure*}
+
+\subsection{Effect of optimization on each ISA (RQ1)}
+Table~\ref{tab:vsO0} normalizes every kernel to its own \opt{0} result (geometric mean), which removes the weight of large kernels. At \opt{1} RISC-V needs 0.49 of its \opt{0} instruction count against 0.59 for \xs{}: the first optimization step removes 51\% of RISC-V instructions but 41\% of \xs{} instructions. \opt{0} code keeps every variable in a stack slot; on RISC-V each access is a separate load or store, whereas \xs{} can fold a memory operand into an arithmetic or compare instruction, so removing the accesses removes more RISC-V instructions. At \opt{3} RISC-V is essentially unchanged from \opt{2} (0.52) but \xs{} grows to 0.85 because of vectorization. \opt{s} gives the smallest code on every target (0.42 count for RV64, 0.43 for \xs{}).
+
+\begin{table}[t]
+\caption{Geometric mean of per-kernel results relative to the same kernel at \opt{0} (lower is smaller).}
+\label{tab:vsO0}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Metric & Target & \opt{1} & \opt{2} & \opt{3} & \opt{s} \\
+\midrule
+\multirow{2}{*}{Count} & \xs{} & 0.59 & 0.62 & 0.85 & 0.43 \\
+ & RV64 & 0.49 & 0.52 & 0.52 & 0.42 \\
+\midrule
+\multirow{3}{*}{Bytes} & \xs{} & 0.53 & 0.55 & 0.77 & 0.34 \\
+ & \rvg{} & 0.49 & 0.51 & 0.52 & 0.41 \\
+ & \rvgc{} & 0.43 & 0.47 & 0.47 & 0.38 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RISC-V versus x86-64 (RQ2)}
+Figs.~\ref{fig:ratio} and \ref{fig:heat} compare the ISAs at equal optimization level.
+
+\emph{Instruction count.} At \opt{0} RISC-V needs 24\% more instructions than \xs{} (geometric mean 1.24). At \opt{1} and \opt{2} the ratio is 1.03 (202 versus 202 instructions at \opt{1} without \bench{fib}); at \opt{3} it is 0.77 in RISC-V's favor and at \opt{s} 1.20 against it. Fig.~\ref{fig:heat} shows that the ratio is not uniform: \bench{call\_chain} and \bench{switch\_case} cost RISC-V 1.8$\times$ the instructions at \opt{2} to \opt{s}, while at \opt{2} \bench{bubble\_sort} (0.75), \bench{arith\_mix} (0.88) and \bench{bitcount} (0.90) are shorter on RISC-V.
+
+\emph{Code size.} Consistent with prior code-density analyses~\cite{weaver2009, waterman2011, li2019}, \rvg{} is larger than \xs{} by a geometric mean of 45\%, 33\%, 36\% and 75\% at \opt{0}, \opt{1}, \opt{2} and \opt{s}, and about equal (0.98) at \opt{3}. With the C extension the result reverses at the middle levels: \rvgc{} is 15\%, 11\% and 36\% smaller than \xs{} at \opt{1}, \opt{2} and \opt{3}, and 5\% and 15\% larger at \opt{0} and \opt{s}. At \opt{s}, \xs{} is the densest target in absolute terms (457 bytes in total versus 512 for \rvgc{}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{chart_ratio_vs_x86.png}
+\caption{Geometric mean over 12 kernels of the RISC-V/\xs{} ratio of instruction count and code size. Values below 1 favor RISC-V.}
+\label{fig:ratio}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.80\linewidth]{chart_ratio_heatmap.png}
+\caption{Instruction-count ratio RISC-V/\xs{} per kernel and level (\rvg{} and \rvgc{} are identical). Blue: RISC-V needs fewer instructions; red: more.}
+\label{fig:heat}
+\end{figure}
+
+\subsection{Instruction mix}
+Fig.~\ref{fig:mix} shows the share of each category. At \opt{0}, memory traffic dominates: loads and stores are 44.5\% of RISC-V instructions and 32.5\% of \xs{} instructions, and \xs{} adds 4.5\% ALU-with-memory and 8\% push/pop. Without \bench{fib}, memory-touching instructions (loads, stores, ALU-with-memory and, on \xs{}, push/pop) are 45\% of the code on both targets at \opt{0} and 6--8\% at \opt{1}. From \opt{1} on, ALU instructions (29--41\%), moves and constants (\emph{move\_imm}), branches and jumps dominate.
+
+Two structural differences stand out. First, RISC-V has no \emph{compare} category because the comparison is part of the branch. \xs{} spends a \texttt{cmp} or \texttt{test} per conditional branch: these 163 instructions are 9\% of all \xs{} instructions (163 of 1816), and \texttt{cmp}/\texttt{test}+\texttt{jcc} pairs are 29\% of the \opt{2} instructions without \bench{fib}, against 14\% for fused RISC-V branches. Second, \emph{move\_imm} is a larger share on RISC-V at \opt{2}/\opt{3} (28--30\% versus 20--24\%, all kernels), because constants and addresses are built piecewise and values are copied between argument and callee-saved registers.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.80\textwidth]{chart_mix.png}
+\caption{Instruction mix as a percentage of static instructions, all twelve kernels. RISC-V has no \emph{compare} category (fused into the branch) and no \emph{alu\_mem} or \emph{stack} instructions; \emph{vector} appears only for \xs{} (SSE).}
+\label{fig:mix}
+\end{figure*}
+
+\subsection{Encoding length and code density}
+Instruction lengths (derived from addresses) differ strongly~\cite{riscv2019, intel2016}. \xs{} uses lengths of 1 to 10 bytes with a mean of 3.48; 3 bytes (33\%) and 4 bytes (24\%) are most common and \texttt{movabs} with a 64-bit immediate takes 10. \rvg{} is exactly 4 bytes. In \rvgc{}, 68\% of instructions are 2 bytes (mean 2.65 bytes). The compressed share rises from 55\% at \opt{0} to 70--74\% at \opt{1} to \opt{3}, because optimized code works on registers with small immediates, whereas \opt{0} code has many loads and stores with negative offsets from the frame pointer \texttt{s0}, which have no compressed form. The C extension shrinks \rvg{} code by 28\% at \opt{0}, 35--37\% at \opt{1} to \opt{3} and 33\% at \opt{s}. The average RISC-V instruction is thus shorter than the average \xs{} instruction (2.5--2.9 versus 2.8--3.7 bytes, Table~\ref{tab:totals}).
+
+\subsection{Instruction-level explanations (RQ3)}
+\label{sec:cases}
+We connect the aggregate differences to instruction sequences (at \opt{2} unless noted).
+
+\textbf{Addressing modes and \texttt{lea}.} \xs{} computes $3x{+}1$ in one instruction, \texttt{lea rax,[rdi+rdi*2+1]} (5 bytes)~\cite{intel2016}. RISC-V needs \texttt{slli}, \texttt{add}, \texttt{addi} (8 bytes in \rvgc{})~\cite{riscv2019}. \bench{switch\_case} takes 6 instructions on \xs{}: a range check, \texttt{mov edi,edi} to zero-extend the index, and one load \texttt{mov eax,[rdi*4+table]} with a scaled index and absolute 32-bit displacement. RISC-V needs 11: the range check, \texttt{slli}/\texttt{srli} to zero-extend and scale, \texttt{lui}+\texttt{addi} to form the table address, \texttt{add}, \texttt{lw}, and a second return path. Over the twelve kernels \xs{} contains 13--42 \texttt{lea} instructions per level (Table~\ref{tab:evidence}), while RISC-V needs 9--17 \texttt{slli} for scaling.
+
+\textbf{Compare-and-branch.} In \bench{collatz} the \xs{} loop uses \texttt{cmp rdi,1}/\texttt{jne} and \texttt{test dil,1}/\texttt{jne}; RISC-V uses \texttt{bne a5,a2,\dots} and \texttt{andi}+\texttt{c.beqz}. The branch operand must be in a register, which costs a \texttt{c.li a2,1} before the loop. The fused branch is why conditional-branch counts are identical at \opt{0}, \opt{1} and \opt{s} (17, 26 and 17 on both ISAs) while \xs{} carries 163 additional compare instructions.
+
+\textbf{Constants and division.} \bench{arith\_mix} needs the 64-bit constant \texttt{0x123456789ABCDEF0}. \xs{} loads it with one 10-byte \texttt{movabs}; RISC-V builds it with \texttt{lui}, \texttt{addi} and three \texttt{slli}/\texttt{addi} pairs (8 instructions). For $x/7$ and $b\%13$ the \xs{} code multiplies by reciprocal constants (\texttt{movabs}+\texttt{mul}+shifts, at all levels except \opt{s}), whereas GCC emits the hardware \texttt{divu} and \texttt{remu} for RISC-V at every level. This choice is target-specific and presumably reflects the default tuning and instruction-cost model of each back end; it makes the RISC-V code shorter (21 versus 24 instructions) while shifting cost from code size to execution latency, which static counts do not show.
+
+\textbf{Calls, the stack and register availability.} Following the System~V AMD64 and RISC-V psABI conventions~\cite{amd64abi, riscvpsabi}, \bench{call\_chain} takes 12 instructions on \xs{} but 22 on RISC-V. An \xs{} \texttt{call} pushes the return address implicitly, so no instruction is needed. On RISC-V \texttt{jalr} overwrites \texttt{ra}, so a non-leaf function must save and restore it, and GCC also keeps $x$ in callee-saved \texttt{s0} across the call, which needs another save and restore: with the stack-pointer adjustment these take 6 of the 15 instructions of the RISC-V caller (the whole \xs{} caller has 7). In the unlinked object the RISC-V call is also an \texttt{auipc}+\texttt{jalr} pair, which a linker may relax to one \texttt{jal}. At \opt{s}, \bench{fib} shows the same effect: 17 instructions/40 bytes on \xs{} (three \texttt{push}, three \texttt{pop}) against 22/54 on \rvgc{} (four saves and restores of \texttt{ra}, \texttt{s0}--\texttt{s2}). The recursive inlining at \opt{2} is the largest example: the RISC-V code uses all twelve callee-saved registers and a 256-byte frame (47 loads, 31 stores in 288 instructions), while \xs{} has six callee-saved registers (29 loads, 24 stores, 12 push/pop in 309 instructions). More registers let GCC keep more values live across calls, but each callee-saved register used must be saved and restored; neither target is clearly better here.
+
+\textbf{Auto-vectorization and SIMD-like merges (\xs{} only).}\label{sec:o3} \xs{} baseline includes SSE2, so at \opt{3}~\cite{gccmanual} GCC vectorizes \bench{array\_sum}, \bench{sum2d} and \bench{vec\_add}. The static count grows from 11 to 31, 24 to 81 and 10 to 41 instructions, respectively, because each vector loop needs setup, a main loop, remainder loops and, for \bench{sum2d}, an SSE2 sign-extension sequence (\texttt{pcmpgtd}+\texttt{punpck*}) since SSE2 lacks a single sign-extending load. \rvg{}/\rvgc{} code is not vectorized (no V extension), so its \opt{3} output is almost identical to \opt{2} (452 versus 457 instructions). To test the explanation we recompiled \xs{} with the same flags plus \texttt{-fno-tree-vectorize}: all 35 vector instructions disappear, the \opt{3} total without \bench{fib} falls from 279 to 169 instructions (RISC-V: 172), and the RISC-V/\xs{} count ratio rises from 0.77 to 1.05 (\rvgc{} size ratio from 0.64 to 0.93). The \opt{3} advantage of RISC-V therefore reflects the chosen ISA subset, not the base ISA, and the vector code is probably faster at run time, which static counts cannot show. Even at \opt{2}, \xs{} \bench{bubble\_sort} loads two adjacent 32-bit elements into one SSE register (\texttt{movq}, \texttt{pshufd}, \texttt{movd}) to compare and swap them (6 vector instructions; 20 in total versus 15 on RISC-V, and 18 with \texttt{-fno-tree-vectorize}).
+
+\begin{table*}[t]
+\caption{Summary of ISA characteristics and the evidence found in the generated code.}
+\label{tab:evidence}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{7.4cm}@{}}
+\toprule
+Feature & \xs{} & RV64 (G / GC) & Evidence in our data \\
+\midrule
+Encoding length & Variable, 1--15 B & Fixed 4 B / 2 B or 4 B & Mean length 3.48 B vs.\ 4.00 B vs.\ 2.65 B; 68\% of \rvgc{} instructions are 16-bit; \rvgc{} is 28--37\% smaller than \rvg{} \\
+Registers & 16 GPR, 6 callee-saved & 32 GPR, 12 callee-saved + \texttt{ra} & \bench{fib} \opt{2}: 12 saves/restores in a 256 B frame (RISC-V) vs.\ 12 push/pop (\xs{}); \bench{call\_chain}: 22 vs.\ 12 instructions \\
+Memory access & Memory operands, push/pop, call/ret & Load/store only & \opt{0}: 44.5\% loads/stores (RISC-V) vs.\ 32.5\% + 4.5\% ALU-with-memory + 8\% push/pop (\xs{}); \opt{0} count ratio 1.24 \\
+Addressing & Base+index$\times$scale+disp, \texttt{lea} & Base+imm12 & 13--42 \texttt{lea} per level (\xs{}) vs.\ 9--17 \texttt{slli} (RISC-V); \bench{switch\_case}: 6 vs.\ 11 instructions \\
+Branching & Flags: \texttt{cmp}/\texttt{test} + \texttt{jcc} & Fused compare-and-branch & 163 extra compare instructions (9\% of \xs{} code); conditional-branch counts identical at \opt{0}, \opt{1}, \opt{s} \\
+Constants & \texttt{movabs} (10 B, 1 instr.) & \texttt{lui}/\texttt{addi}/\texttt{slli} chains & \bench{arith\_mix}: 8 instructions (RISC-V) for one 64-bit constant vs.\ 1 \\
+Compiler choices & SSE2 baseline, reciprocal division & No V by default, \texttt{div}/\texttt{rem} instructions & \opt{3}: 35 vector instructions, count ratio 0.77; 3 \texttt{div}/\texttt{rem} on RISC-V at all levels vs.\ 0 at \opt{0} to \opt{3} on \xs{} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+%=============================================================================
+\section{Discussion and Threats to Validity}
+%=============================================================================
+\textbf{What the results say.} Consistent with prior code-density and cross-ISA studies~\cite{celio2016, weaver2009, waterman2011, li2019, erhardt2022}, three effects explain most of our data. (1) Instruction \emph{count} is similar on the two ISAs once optimization removes stack traffic: the \xs{} advantages (memory operands, \texttt{lea}, \texttt{movabs}) are offset by its extra \texttt{cmp}/\texttt{test} and \texttt{push}/\texttt{pop} instructions, while RISC-V pays for constants, address arithmetic and \texttt{ra} handling. (2) Instruction \emph{length} decides the size comparison: the same count means 33--75\% more bytes with the fixed 32-bit encoding but 11--15\% fewer with compression at \opt{1} to \opt{2}. (3) The optimization level interacts with the target: \opt{3} changes \xs{} much more than RISC-V because SIMD is part of the baseline \xs{} ISA but not of \rvg{}/\rvgc{}.
+
+\textbf{Threats to validity.}
+\emph{Static, not dynamic:} loop bodies execute many times, \texttt{div} and \texttt{mul} have different latencies, and \xs{} instructions may be fused or split into micro-operations, so we make no performance claim. \emph{Small kernels, one compiler:} twelve functions and GCC 13.3.0 do not represent whole programs or other compilers, and \bench{fib} dominates totals (hence geometric means and results without it). \emph{Unlinked objects:} \xs{} calls and table accesses are single instructions with placeholders, whereas RISC-V uses \texttt{auipc}/\texttt{jalr} and \texttt{lui}/\texttt{addi} pairs that a linker may shorten, which slightly overstates RISC-V counts and sizes for call- and table-heavy kernels. \emph{ISA subsets:} \xs{} is baseline x86-64 (SSE2), while RISC-V without V, Zba or Zbb is not the best available RISC-V. \emph{Classification heuristics:} categories come from mnemonic and operand rules (e.g., \texttt{xor eax,eax} counts as ALU and \texttt{addi rd,rs,0} as a move), and read-only data (up to 72 bytes) is excluded from sizes.
+
+%=============================================================================
+\section{Conclusion and Future Work}
+%=============================================================================
+Using identical C kernels and controlled GCC 13.3 settings, we compared the static code generated for \xs{}, \rvg{} and \rvgc{} at five optimization levels. Optimization removes about half of the static instructions of unoptimized code on RISC-V and about 40\% on \xs{}, the larger effect on RISC-V being due to its \opt{0} code being inflated by explicit loads and stores. At \opt{1} to \opt{2} the ISAs need nearly the same number of instructions, so the size ranking is set by encoding length: \rvg{} is about one third larger than \xs{}, while \rvgc{} is 11--15\% smaller. The \opt{3} and \opt{s} results are shaped by target-specific compiler decisions (SSE2 vectorization on \xs{}, confirmed by ablation; call and save/restore overhead and absent memory operands on RISC-V) rather than by the optimizer alone.
+
+Future work includes: dynamic instruction counts and cycle estimates using a RISC-V simulator and hardware counters on \xs{}; linked and relaxed binaries; RISC-V with the V, Zba and Zbb extensions; larger benchmark suites; and a comparison with Clang/LLVM.
+
+\textbf{Availability.} Code, data and scripts: \url{https://github.com/OmarSameh132/isa-study}.
+
+%=============================================================================
+% References
+%=============================================================================
+\begin{thebibliography}{00}
+\bibitem{waterman2016} A. Waterman, ``Design of the RISC-V instruction set architecture,'' Ph.D. dissertation, Univ. of California, Berkeley, Tech. Rep. UCB/EECS-2016-1, Jan. 2016.
+\bibitem{riscv2019} A. Waterman and K. Asanovi\'c, Eds., \emph{The RISC-V Instruction Set Manual, Volume I: Unprivileged Architecture}, Document Version 20191213, RISC-V Foundation, Dec. 2019.
+\bibitem{intel2016} Intel Corporation, \emph{Intel 64 and IA-32 Architectures Software Developer's Manual}, Vols. 1--2, Intel, accessed Dec. 2026.
+\bibitem{gccmanual} GNU Project, ``Optimize options,'' in \emph{Using the GNU Compiler Collection (GCC)}, Version 13.3.0, 2024. [Online]. Available: \url{https://gcc.gnu.org/onlinedocs/gcc-13.3.0/gcc/Optimize-Options.html}
+\bibitem{blem2013} E. R. Blem, J. Menon, and K. Sankaralingam, ``Power struggles: Revisiting the RISC vs. CISC debate on contemporary ARM and x86 architectures,'' in \emph{Proc. IEEE 19th Int. Symp. on High Performance Computer Architecture (HPCA)}, 2013, pp. 1--12, doi: 10.1109/HPCA.2013.6522302.
+\bibitem{celio2016} C. Celio, P. Dabbelt, D. A. Patterson, and K. Asanovi\'c, ``The renewed case for the reduced instruction set computer: Avoiding ISA bloat with macro-op fusion for RISC-V,'' Univ. of California, Berkeley, Tech. Rep. UCB/EECS-2016-130, 2016.
+\bibitem{weaver2009} V. M. Weaver and S. A. McKee, ``Code density concerns for new architectures,'' in \emph{Proc. IEEE Int. Conf. on Computer Design (ICCD)}, 2009, pp. 459--464, doi: 10.1109/ICCD.2009.5413117.
+\bibitem{waterman2011} A. Waterman, ``Improving energy efficiency and reducing code size with RISC-V compressed,'' M.S. thesis, Univ. of California, Berkeley, Tech. Rep. UCB/EECS-2011-63, May 2011.
+\bibitem{li2019} P. Li, ``Reduce static code size and improve RISC-V compression,'' Univ. of California, Berkeley, Tech. Rep. UCB/EECS-2019-46, May 2019.
+\bibitem{erhardt2022} P. Erhardt and H. Stubbe, ``Recycle, reduce, reuse -- surveying instruction set architectures,'' in \emph{Proc. Seminar Innovative Internet Technologies and Mobile Communications}, Technical Univ. of Munich, Nov. 2022, doi: 10.2313/NET-2022-11-1\_02.
+\bibitem{blackmore2017} C. Blackmore, O. Ray, and K. Eder, ``Automatically tuning the GCC compiler to optimize the performance of applications running on embedded systems,'' arXiv:1703.08228, 2017.
+\bibitem{rvc2015} A. Waterman, Y. Lee, D. A. Patterson, and K. Asanovi\'c, \emph{The RISC-V Compressed Instruction Set Manual, Version 1.7}, Univ. of California, Berkeley, Tech. Rep. UCB/EECS-2015-157, May 2015.
+\bibitem{amd64abi} H. J. Lu \emph{et al.}, Eds., \emph{System V Application Binary Interface: AMD64 Architecture Processor Supplement}, Version 1.0, Sept. 2021.
+\bibitem{riscvpsabi} RISC-V International, ``RISC-V ELF psABI specification: Calling convention,'' online specification, accessed Dec. 2026.
+\end{thebibliography}
+
+\end{document}

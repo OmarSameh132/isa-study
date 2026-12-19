@@ -1,0 +1,35 @@
+
+out/rv64g_O1/ifelse_chain.o:     file format elf64-littleriscv
+
+
+Disassembly of section .text.ifelse_chain:
+
+0000000000000000 <ifelse_chain>:
+   0:	addi	a5,a0,0
+   4:	addi	a4,zero,9
+   8:	bge	a4,a0,38 <.L7>
+   c:	addi	a4,zero,99
+  10:	bge	a4,a0,40 <.L8>
+  14:	addi	a4,zero,999
+  18:	bge	a4,a0,48 <.L9>
+  1c:	lui	a4,0x2
+  20:	addi	a4,a4,1807 # 270f <.L9+0x26c7>
+  24:	xori	a0,a0,85
+  28:	blt	a4,a5,34 <.L3>
+  2c:	addi	a0,zero,3
+  30:	divw	a0,a5,a0
+
+0000000000000034 <.L3>:
+  34:	jalr	zero,0(ra)
+
+0000000000000038 <.L7>:
+  38:	slliw	a0,a0,0x1
+  3c:	jalr	zero,0(ra)
+
+0000000000000040 <.L8>:
+  40:	addiw	a0,a0,50
+  44:	jalr	zero,0(ra)
+
+0000000000000048 <.L9>:
+  48:	addiw	a0,a0,-7
+  4c:	jalr	zero,0(ra)

@@ -1,0 +1,30 @@
+
+out/rv64g_O3/bubble_sort.o:     file format elf64-littleriscv
+
+
+Disassembly of section .text.bubble_sort:
+
+0000000000000000 <bubble_sort>:
+   0:	addi	a5,a1,-1
+   4:	bge	zero,a5,38 <.L1>
+   8:	slli	a5,a5,0x2
+   c:	add	a2,a0,a5
+
+0000000000000010 <.L3>:
+  10:	addi	a5,a0,0
+
+0000000000000014 <.L5>:
+  14:	lw	a4,0(a5)
+  18:	lw	a3,4(a5)
+  1c:	bge	a3,a4,28 <.L4>
+  20:	sw	a3,0(a5)
+  24:	sw	a4,4(a5)
+
+0000000000000028 <.L4>:
+  28:	addi	a5,a5,4
+  2c:	bne	a5,a2,14 <.L5>
+  30:	addi	a2,a2,-4
+  34:	bne	a0,a2,10 <.L3>
+
+0000000000000038 <.L1>:
+  38:	jalr	zero,0(ra)

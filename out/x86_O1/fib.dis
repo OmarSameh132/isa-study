@@ -1,0 +1,25 @@
+
+out/x86_O1/fib.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.fib:
+
+0000000000000000 <fib>:
+   0:	push   rbp
+   1:	push   rbx
+   2:	sub    rsp,0x8
+   6:	mov    rbx,rdi
+   9:	cmp    rdi,0x1
+   d:	jg     19 <fib+0x19>
+   f:	mov    rax,rbx
+  12:	add    rsp,0x8
+  16:	pop    rbx
+  17:	pop    rbp
+  18:	ret
+  19:	lea    rdi,[rdi-0x1]
+  1d:	call   22 <fib+0x22>
+  22:	mov    rbp,rax
+  25:	lea    rdi,[rbx-0x2]
+  29:	call   2e <fib+0x2e>
+  2e:	lea    rbx,[rbp+rax*1+0x0]
+  33:	jmp    f <fib+0xf>

@@ -1,0 +1,28 @@
+
+out/rv64gc_O2/arith_mix.o:     file format elf64-littleriscv
+
+
+Disassembly of section .text.arith_mix:
+
+0000000000000000 <arith_mix>:
+   0:	mul	a0,a0,a1
+   4:	lui	a5,0x247
+   8:	addi	a5,a5,-1875 # 2468ad <arith_mix+0x2468ad>
+   c:	c.slli	a5,0xe
+   e:	addi	a5,a5,-947
+  12:	c.slli	a5,0xc
+  14:	addi	a5,a5,1511
+  18:	c.slli	a5,0xd
+  1a:	addi	a5,a5,-272
+  1e:	c.add	a2,a0
+  20:	srli	a4,a2,0x3
+  24:	slli	a0,a2,0x7
+  28:	c.or	a0,a4
+  2a:	c.li	a4,13
+  2c:	remu	a1,a1,a4
+  30:	c.xor	a0,a2
+  32:	c.li	a4,7
+  34:	divu	a0,a0,a4
+  38:	c.add	a1,a5
+  3a:	c.add	a0,a1
+  3c:	c.jr	ra

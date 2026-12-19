@@ -1,0 +1,17 @@
+
+out/x86_O1/vec_add.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.vec_add:
+
+0000000000000000 <vec_add>:
+   0:	test   rcx,rcx
+   3:	jle    1f <vec_add+0x1f>
+   5:	mov    eax,0x0
+   a:	mov    r8d,DWORD PTR [rdx+rax*4]
+   e:	add    r8d,DWORD PTR [rsi+rax*4]
+  12:	mov    DWORD PTR [rdi+rax*4],r8d
+  16:	add    rax,0x1
+  1a:	cmp    rcx,rax
+  1d:	jne    a <vec_add+0xa>
+  1f:	ret

@@ -1,0 +1,31 @@
+
+out/x86_O3/arith_mix.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.arith_mix:
+
+0000000000000000 <arith_mix>:
+   0:	imul   rdi,rsi
+   4:	add    rdi,rdx
+   7:	mov    rcx,rdi
+   a:	mov    rax,rdi
+   d:	shr    rax,0x3
+  11:	shl    rcx,0x7
+  15:	or     rcx,rax
+  18:	movabs rax,0x2492492492492493
+  22:	xor    rcx,rdi
+  25:	mul    rcx
+  28:	movabs rax,0x4ec4ec4ec4ec4ec5
+  32:	sub    rcx,rdx
+  35:	shr    rcx,1
+  38:	add    rcx,rdx
+  3b:	mul    rsi
+  3e:	shr    rcx,0x2
+  42:	shr    rdx,0x2
+  46:	lea    rax,[rdx+rdx*2]
+  4a:	lea    rax,[rdx+rax*4]
+  4e:	sub    rsi,rax
+  51:	movabs rax,0x123456789abcdef0
+  5b:	add    rsi,rax
+  5e:	lea    rax,[rcx+rsi*1]
+  62:	ret

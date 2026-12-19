@@ -1,0 +1,17 @@
+
+out_ablation/x86_O2_base/vec_add.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.vec_add:
+
+0000000000000000 <vec_add>:
+   0:	test   rcx,rcx
+   3:	jle    1c <vec_add+0x1c>
+   5:	xor    eax,eax
+   7:	mov    r8d,DWORD PTR [rdx+rax*4]
+   b:	add    r8d,DWORD PTR [rsi+rax*4]
+   f:	mov    DWORD PTR [rdi+rax*4],r8d
+  13:	add    rax,0x1
+  17:	cmp    rcx,rax
+  1a:	jne    7 <vec_add+0x7>
+  1c:	ret

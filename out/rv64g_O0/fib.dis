@@ -1,0 +1,41 @@
+
+out/rv64g_O0/fib.o:     file format elf64-littleriscv
+
+
+Disassembly of section .text.fib:
+
+0000000000000000 <fib>:
+   0:	addi	sp,sp,-48
+   4:	sd	ra,40(sp)
+   8:	sd	s0,32(sp)
+   c:	sd	s1,24(sp)
+  10:	addi	s0,sp,48
+  14:	sd	a0,-40(s0)
+  18:	ld	a4,-40(s0)
+  1c:	addi	a5,zero,1
+  20:	bge	a5,a4,5c <.L2>
+  24:	ld	a5,-40(s0)
+  28:	addi	a5,a5,-1
+  2c:	addi	a0,a5,0
+  30:	auipc	ra,0x0
+  34:	jalr	ra,0(ra) # 30 <fib+0x30>
+  38:	addi	s1,a0,0
+  3c:	ld	a5,-40(s0)
+  40:	addi	a5,a5,-2
+  44:	addi	a0,a5,0
+  48:	auipc	ra,0x0
+  4c:	jalr	ra,0(ra) # 48 <fib+0x48>
+  50:	addi	a5,a0,0
+  54:	add	a5,s1,a5
+  58:	jal	zero,60 <.L4>
+
+000000000000005c <.L2>:
+  5c:	ld	a5,-40(s0)
+
+0000000000000060 <.L4>:
+  60:	addi	a0,a5,0
+  64:	ld	ra,40(sp)
+  68:	ld	s0,32(sp)
+  6c:	ld	s1,24(sp)
+  70:	addi	sp,sp,48
+  74:	jalr	zero,0(ra)

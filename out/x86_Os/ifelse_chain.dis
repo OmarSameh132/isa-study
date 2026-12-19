@@ -1,0 +1,28 @@
+
+out/x86_Os/ifelse_chain.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.ifelse_chain:
+
+0000000000000000 <ifelse_chain>:
+   0:	cmp    edi,0x9
+   3:	jg     9 <ifelse_chain+0x9>
+   5:	lea    eax,[rdi+rdi*1]
+   8:	ret
+   9:	cmp    edi,0x63
+   c:	jg     12 <ifelse_chain+0x12>
+   e:	lea    eax,[rdi+0x32]
+  11:	ret
+  12:	cmp    edi,0x3e7
+  18:	jg     1e <ifelse_chain+0x1e>
+  1a:	lea    eax,[rdi-0x7]
+  1d:	ret
+  1e:	mov    eax,edi
+  20:	xor    eax,0x55
+  23:	cmp    edi,0x270f
+  29:	jg     35 <ifelse_chain+0x35>
+  2b:	mov    eax,edi
+  2d:	mov    ecx,0x3
+  32:	cdq
+  33:	idiv   ecx
+  35:	ret

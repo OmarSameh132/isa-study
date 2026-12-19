@@ -1,0 +1,84 @@
+
+out/rv64gc_O0/bubble_sort.o:     file format elf64-littleriscv
+
+
+Disassembly of section .text.bubble_sort:
+
+0000000000000000 <bubble_sort>:
+   0:	c.addi16sp	sp,-64
+   2:	c.sdsp	s0,56(sp)
+   4:	c.addi4spn	s0,sp,64
+   6:	sd	a0,-56(s0)
+   a:	sd	a1,-64(s0)
+   e:	sd	zero,-24(s0)
+  12:	c.j	ae <.L2>
+
+0000000000000014 <.L6>:
+  14:	sd	zero,-32(s0)
+  18:	c.j	8c <.L3>
+
+000000000000001a <.L5>:
+  1a:	ld	a5,-32(s0)
+  1e:	c.slli	a5,0x2
+  20:	ld	a4,-56(s0)
+  24:	c.add	a5,a4
+  26:	c.lw	a3,0(a5)
+  28:	ld	a5,-32(s0)
+  2c:	c.addi	a5,1
+  2e:	c.slli	a5,0x2
+  30:	ld	a4,-56(s0)
+  34:	c.add	a5,a4
+  36:	c.lw	a5,0(a5)
+  38:	c.mv	a4,a3
+  3a:	bge	a5,a4,82 <.L4>
+  3e:	ld	a5,-32(s0)
+  42:	c.slli	a5,0x2
+  44:	ld	a4,-56(s0)
+  48:	c.add	a5,a4
+  4a:	c.lw	a5,0(a5)
+  4c:	sw	a5,-36(s0)
+  50:	ld	a5,-32(s0)
+  54:	c.addi	a5,1
+  56:	c.slli	a5,0x2
+  58:	ld	a4,-56(s0)
+  5c:	c.add	a4,a5
+  5e:	ld	a5,-32(s0)
+  62:	c.slli	a5,0x2
+  64:	ld	a3,-56(s0)
+  68:	c.add	a5,a3
+  6a:	c.lw	a4,0(a4)
+  6c:	c.sw	a4,0(a5)
+  6e:	ld	a5,-32(s0)
+  72:	c.addi	a5,1
+  74:	c.slli	a5,0x2
+  76:	ld	a4,-56(s0)
+  7a:	c.add	a5,a4
+  7c:	lw	a4,-36(s0)
+  80:	c.sw	a4,0(a5)
+
+0000000000000082 <.L4>:
+  82:	ld	a5,-32(s0)
+  86:	c.addi	a5,1
+  88:	sd	a5,-32(s0)
+
+000000000000008c <.L3>:
+  8c:	ld	a5,-64(s0)
+  90:	addi	a4,a5,-1
+  94:	ld	a5,-24(s0)
+  98:	sub	a5,a4,a5
+  9c:	ld	a4,-32(s0)
+  a0:	blt	a4,a5,1a <.L5>
+  a4:	ld	a5,-24(s0)
+  a8:	c.addi	a5,1
+  aa:	sd	a5,-24(s0)
+
+00000000000000ae <.L2>:
+  ae:	ld	a5,-64(s0)
+  b2:	c.addi	a5,-1
+  b4:	ld	a4,-24(s0)
+  b8:	blt	a4,a5,14 <.L6>
+  bc:	c.addi	zero,0
+  be:	c.addi	zero,0
+  c0:	c.ldsp	s0,56(sp)
+  c2:	c.addi16sp	sp,64
+  c4:	c.jr	ra

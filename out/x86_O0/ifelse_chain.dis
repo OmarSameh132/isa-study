@@ -1,0 +1,40 @@
+
+out/x86_O0/ifelse_chain.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.ifelse_chain:
+
+0000000000000000 <ifelse_chain>:
+   0:	push   rbp
+   1:	mov    rbp,rsp
+   4:	mov    DWORD PTR [rbp-0x4],edi
+   7:	cmp    DWORD PTR [rbp-0x4],0x9
+   b:	jg     14 <ifelse_chain+0x14>
+   d:	mov    eax,DWORD PTR [rbp-0x4]
+  10:	add    eax,eax
+  12:	jmp    5d <ifelse_chain+0x5d>
+  14:	cmp    DWORD PTR [rbp-0x4],0x63
+  18:	jg     22 <ifelse_chain+0x22>
+  1a:	mov    eax,DWORD PTR [rbp-0x4]
+  1d:	add    eax,0x32
+  20:	jmp    5d <ifelse_chain+0x5d>
+  22:	cmp    DWORD PTR [rbp-0x4],0x3e7
+  29:	jg     33 <ifelse_chain+0x33>
+  2b:	mov    eax,DWORD PTR [rbp-0x4]
+  2e:	sub    eax,0x7
+  31:	jmp    5d <ifelse_chain+0x5d>
+  33:	cmp    DWORD PTR [rbp-0x4],0x270f
+  3a:	jg     57 <ifelse_chain+0x57>
+  3c:	mov    eax,DWORD PTR [rbp-0x4]
+  3f:	movsxd rdx,eax
+  42:	imul   rdx,rdx,0x55555556
+  49:	mov    rcx,rdx
+  4c:	shr    rcx,0x20
+  50:	cdq
+  51:	mov    eax,ecx
+  53:	sub    eax,edx
+  55:	jmp    5d <ifelse_chain+0x5d>
+  57:	mov    eax,DWORD PTR [rbp-0x4]
+  5a:	xor    eax,0x55
+  5d:	pop    rbp
+  5e:	ret

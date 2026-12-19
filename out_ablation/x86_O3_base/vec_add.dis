@@ -1,0 +1,48 @@
+
+out_ablation/x86_O3_base/vec_add.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.vec_add:
+
+0000000000000000 <vec_add>:
+   0:	mov    r8,rsi
+   3:	test   rcx,rcx
+   6:	jle    7d <vec_add+0x7d>
+   8:	lea    rax,[rcx-0x1]
+   c:	cmp    rax,0x2
+  10:	jbe    7f <vec_add+0x7f>
+  12:	mov    rsi,rcx
+  15:	xor    eax,eax
+  17:	shr    rsi,0x2
+  1b:	shl    rsi,0x4
+  1f:	movdqu xmm0,XMMWORD PTR [r8+rax*1]
+  25:	movdqu xmm2,XMMWORD PTR [rdx+rax*1]
+  2a:	paddd  xmm0,xmm2
+  2e:	movups XMMWORD PTR [rdi+rax*1],xmm0
+  32:	add    rax,0x10
+  36:	cmp    rax,rsi
+  39:	jne    1f <vec_add+0x1f>
+  3b:	mov    rsi,rcx
+  3e:	and    rsi,0xfffffffffffffffc
+  42:	mov    rax,rsi
+  45:	cmp    rcx,rsi
+  48:	je     7e <vec_add+0x7e>
+  4a:	sub    rcx,rax
+  4d:	cmp    rcx,0x1
+  51:	je     73 <vec_add+0x73>
+  53:	movq   xmm0,QWORD PTR [r8+rax*4]
+  59:	movq   xmm1,QWORD PTR [rdx+rax*4]
+  5e:	paddd  xmm0,xmm1
+  62:	movq   QWORD PTR [rdi+rax*4],xmm0
+  67:	test   cl,0x1
+  6a:	je     7d <vec_add+0x7d>
+  6c:	and    rcx,0xfffffffffffffffe
+  70:	add    rsi,rcx
+  73:	mov    eax,DWORD PTR [rdx+rsi*4]
+  76:	add    eax,DWORD PTR [r8+rsi*4]
+  7a:	mov    DWORD PTR [rdi+rsi*4],eax
+  7d:	ret
+  7e:	ret
+  7f:	xor    eax,eax
+  81:	xor    esi,esi
+  83:	jmp    4a <vec_add+0x4a>

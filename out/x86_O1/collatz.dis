@@ -1,0 +1,22 @@
+
+out/x86_O1/collatz.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.collatz:
+
+0000000000000000 <collatz>:
+   0:	cmp    rdi,0x1
+   4:	je     28 <collatz+0x28>
+   6:	mov    eax,0x0
+   b:	jmp    1a <collatz+0x1a>
+   d:	shr    rdi,1
+  10:	add    rax,0x1
+  14:	cmp    rdi,0x1
+  18:	je     27 <collatz+0x27>
+  1a:	test   dil,0x1
+  1e:	je     d <collatz+0xd>
+  20:	lea    rdi,[rdi+rdi*2+0x1]
+  25:	jmp    10 <collatz+0x10>
+  27:	ret
+  28:	mov    eax,0x0
+  2d:	ret

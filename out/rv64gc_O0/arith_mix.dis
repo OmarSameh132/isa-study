@@ -1,0 +1,43 @@
+
+out/rv64gc_O0/arith_mix.o:     file format elf64-littleriscv
+
+
+Disassembly of section .text.arith_mix:
+
+0000000000000000 <arith_mix>:
+   0:	c.addi16sp	sp,-64
+   2:	c.sdsp	s0,56(sp)
+   4:	c.addi4spn	s0,sp,64
+   6:	sd	a0,-40(s0)
+   a:	sd	a1,-48(s0)
+   e:	sd	a2,-56(s0)
+  12:	ld	a4,-40(s0)
+  16:	ld	a5,-48(s0)
+  1a:	mul	a5,a4,a5
+  1e:	ld	a4,-56(s0)
+  22:	c.add	a5,a4
+  24:	sd	a5,-24(s0)
+  28:	ld	a5,-24(s0)
+  2c:	slli	a4,a5,0x7
+  30:	ld	a5,-24(s0)
+  34:	c.srli	a5,0x3
+  36:	c.or	a5,a4
+  38:	ld	a4,-24(s0)
+  3c:	c.xor	a5,a4
+  3e:	sd	a5,-24(s0)
+  42:	ld	a4,-24(s0)
+  46:	c.li	a5,7
+  48:	divu	a4,a4,a5
+  4c:	ld	a3,-48(s0)
+  50:	c.li	a5,13
+  52:	remu	a5,a3,a5
+  56:	c.add	a5,a4
+  58:	sd	a5,-24(s0)
+  5c:	ld	a4,-24(s0)
+  60:	lui	a5,0x0
+  64:	ld	a5,0(a5) # 0 <arith_mix>
+  68:	c.add	a5,a4
+  6a:	c.mv	a0,a5
+  6c:	c.ldsp	s0,56(sp)
+  6e:	c.addi16sp	sp,64
+  70:	c.jr	ra

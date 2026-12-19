@@ -1,0 +1,28 @@
+
+out/rv64g_O2/collatz.o:     file format elf64-littleriscv
+
+
+Disassembly of section .text.collatz:
+
+0000000000000000 <collatz>:
+   0:	addi	a5,a0,0
+   4:	addi	a4,zero,1
+   8:	addi	a0,zero,0
+   c:	beq	a5,a4,38 <.L6>
+  10:	addi	a2,zero,1
+
+0000000000000014 <.L5>:
+  14:	slli	a4,a5,0x1
+  18:	andi	a3,a5,1
+  1c:	add	a4,a4,a5
+  20:	srli	a5,a5,0x1
+  24:	beq	a3,zero,2c <.L4>
+  28:	addi	a5,a4,1
+
+000000000000002c <.L4>:
+  2c:	addi	a0,a0,1
+  30:	bne	a5,a2,14 <.L5>
+  34:	jalr	zero,0(ra)
+
+0000000000000038 <.L6>:
+  38:	jalr	zero,0(ra)

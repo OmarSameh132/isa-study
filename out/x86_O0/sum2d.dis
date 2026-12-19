@@ -1,0 +1,39 @@
+
+out/x86_O0/sum2d.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.sum2d:
+
+0000000000000000 <sum2d>:
+   0:	push   rbp
+   1:	mov    rbp,rsp
+   4:	mov    QWORD PTR [rbp-0x28],rdi
+   8:	mov    QWORD PTR [rbp-0x30],rsi
+   c:	mov    QWORD PTR [rbp-0x38],rdx
+  10:	mov    QWORD PTR [rbp-0x8],0x0
+  18:	mov    QWORD PTR [rbp-0x10],0x0
+  20:	jmp    6a <sum2d+0x6a>
+  22:	mov    QWORD PTR [rbp-0x18],0x0
+  2a:	jmp    5b <sum2d+0x5b>
+  2c:	mov    rax,QWORD PTR [rbp-0x10]
+  30:	imul   rax,QWORD PTR [rbp-0x38]
+  35:	mov    rdx,rax
+  38:	mov    rax,QWORD PTR [rbp-0x18]
+  3c:	add    rax,rdx
+  3f:	lea    rdx,[rax*4+0x0]
+  47:	mov    rax,QWORD PTR [rbp-0x28]
+  4b:	add    rax,rdx
+  4e:	mov    eax,DWORD PTR [rax]
+  50:	cdqe
+  52:	add    QWORD PTR [rbp-0x8],rax
+  56:	add    QWORD PTR [rbp-0x18],0x1
+  5b:	mov    rax,QWORD PTR [rbp-0x18]
+  5f:	cmp    rax,QWORD PTR [rbp-0x38]
+  63:	jl     2c <sum2d+0x2c>
+  65:	add    QWORD PTR [rbp-0x10],0x1
+  6a:	mov    rax,QWORD PTR [rbp-0x10]
+  6e:	cmp    rax,QWORD PTR [rbp-0x30]
+  72:	jl     22 <sum2d+0x22>
+  74:	mov    rax,QWORD PTR [rbp-0x8]
+  78:	pop    rbp
+  79:	ret

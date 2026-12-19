@@ -1,0 +1,37 @@
+=== Numbers quoted in the paper (compare with the text) ===
+
+-- Table I (N, bytes, B/I)
+O0: N x86=375 RV=456 | B x86=1328 RV64G=1840 RV64GC=1332 | B/I x86=3.54 RV64GC=2.92
+O1: N x86=220 RV=224 | B x86=694 RV64G=896 RV64GC=582 | B/I x86=3.15 RV64GC=2.60
+O2: N x86=479 RV=457 | B x86=1756 RV64G=1828 RV64GC=1154 | B/I x86=3.67 RV64GC=2.53
+O3: N x86=578 RV=452 | B x86=2092 RV64G=1808 RV64GC=1146 | B/I x86=3.62 RV64GC=2.54
+Os: N x86=164 RV=192 | B x86=457 RV64G=768 RV64GC=512 | B/I x86=2.79 RV64GC=2.67
+
+-- No-ops: not counted as instructions, but their bytes are inside .text
+x86-64  nop bytes per level: O0=4, O1=0, O2=0, O3=0, Os=0
+RV64G   nop bytes per level: O0=16, O1=0, O2=0, O3=0, Os=0
+RV64GC  nop bytes per level: O0=8, O1=0, O2=0, O3=0, Os=0
+(sanity check passed: counted bytes + nop bytes == .text size for all 15 configurations)
+
+-- Mean instruction length, ALL instructions (last instruction of each function included)
+x86-64  n=1816  mean=3.48  1B:9%  2B:15%  3B:33%  4B:24%  5B:10%  6B:4%  7B:1%  8B:3%  10B:1%
+RV64G   n=1781  mean=4.00  4B:100%
+RV64GC  n=1781  mean=2.65  2B:68%  4B:32%
+RV64GC 2-byte share overall: 67.5%
+RV64GC compressed share per level: O0=55%, O1=70%, O2=74%, O3=73%, Os=67%
+RV64GC bytes per instruction, counted instructions only: O0=2.90, O1=2.60, O2=2.53, O3=2.54, Os=2.67
+
+-- Memory-touching share (load+store+alu_mem), fib excluded
+x86-64 O0=38.0%, O1=5.4%, O2=4.7%, O3=3.6%, Os=8.2%
+RV64G  O0=45.1%, O1=7.9%, O2=9.5%, O3=9.3%, Os=9.4%
+x86-64 incl. push/pop: O0=45.6%, O1=6.4%, O2=4.7%, O3=7.2%, Os=8.2%
+
+-- -O2, fib excluded: cmp/test+jcc vs fused branches
+x86-64: compare=24 branch=25 of 170 -> (cmp+jcc instructions)/N = 28.8%  cmp-only/N = 14.1%
+RISC-V: branch=24 of 169 -> 14.2%
+
+-- Mix, all kernels (%)
+x86-64 move_imm: O0=13.1, O1=20.9, O2=24.4, O3=20.2, Os=11.0
+RV64G move_imm: O0=11.8, O1=22.3, O2=29.5, O3=28.1, Os=21.9
+
+Figures written: chart_totals, chart_totals_nofib, chart_bench_O2, chart_ratio_vs_x86, chart_ratio_heatmap, chart_mix, chart_enc_length (.png)

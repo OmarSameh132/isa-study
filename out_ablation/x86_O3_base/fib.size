@@ -1,0 +1,11 @@
+out_ablation/x86_O3_base/fib.o  :
+section           size   addr
+.text                0      0
+.data                0      0
+.bss                 0      0
+.text.fib         1205      0
+.comment            46      0
+.note.GNU-stack      0      0
+Total             1251
+
+

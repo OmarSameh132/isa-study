@@ -1,0 +1,64 @@
+
+out/rv64g_O0/ifelse_chain.o:     file format elf64-littleriscv
+
+
+Disassembly of section .text.ifelse_chain:
+
+0000000000000000 <ifelse_chain>:
+   0:	addi	sp,sp,-32
+   4:	sd	s0,24(sp)
+   8:	addi	s0,sp,32
+   c:	addi	a5,a0,0
+  10:	sw	a5,-20(s0)
+  14:	lw	a5,-20(s0)
+  18:	addiw	a4,a5,0
+  1c:	addi	a5,zero,9
+  20:	blt	a5,a4,34 <.L2>
+  24:	lw	a5,-20(s0)
+  28:	slliw	a5,a5,0x1
+  2c:	addiw	a5,a5,0
+  30:	jal	zero,ac <.L3>
+
+0000000000000034 <.L2>:
+  34:	lw	a5,-20(s0)
+  38:	addiw	a4,a5,0
+  3c:	addi	a5,zero,99
+  40:	blt	a5,a4,54 <.L4>
+  44:	lw	a5,-20(s0)
+  48:	addiw	a5,a5,50
+  4c:	addiw	a5,a5,0
+  50:	jal	zero,ac <.L3>
+
+0000000000000054 <.L4>:
+  54:	lw	a5,-20(s0)
+  58:	addiw	a4,a5,0
+  5c:	addi	a5,zero,999
+  60:	blt	a5,a4,74 <.L5>
+  64:	lw	a5,-20(s0)
+  68:	addiw	a5,a5,-7
+  6c:	addiw	a5,a5,0
+  70:	jal	zero,ac <.L3>
+
+0000000000000074 <.L5>:
+  74:	lw	a5,-20(s0)
+  78:	addiw	a4,a5,0
+  7c:	lui	a5,0x2
+  80:	addi	a5,a5,1807 # 270f <.L3+0x2663>
+  84:	blt	a5,a4,a0 <.L6>
+  88:	lw	a5,-20(s0)
+  8c:	addi	a4,a5,0
+  90:	addi	a5,zero,3
+  94:	divw	a5,a4,a5
+  98:	addiw	a5,a5,0
+  9c:	jal	zero,ac <.L3>
+
+00000000000000a0 <.L6>:
+  a0:	lw	a5,-20(s0)
+  a4:	xori	a5,a5,85
+  a8:	addiw	a5,a5,0
+
+00000000000000ac <.L3>:
+  ac:	addi	a0,a5,0
+  b0:	ld	s0,24(sp)
+  b4:	addi	sp,sp,32
+  b8:	jalr	zero,0(ra)

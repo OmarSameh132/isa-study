@@ -1,0 +1,33 @@
+
+out/x86_O1/sum2d.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.sum2d:
+
+0000000000000000 <sum2d>:
+   0:	test   rsi,rsi
+   3:	jle    4e <sum2d+0x4e>
+   5:	lea    r11,[rdx*4+0x0]
+   d:	lea    r8,[rdi+r11*1]
+  11:	mov    r10,rdx
+  14:	neg    r10
+  17:	shl    r10,0x2
+  1b:	mov    r9d,0x0
+  21:	mov    ecx,0x0
+  26:	jmp    43 <sum2d+0x43>
+  28:	movsxd rdi,DWORD PTR [rax]
+  2b:	add    rcx,rdi
+  2e:	add    rax,0x4
+  32:	cmp    rax,r8
+  35:	jne    28 <sum2d+0x28>
+  37:	add    r9,0x1
+  3b:	add    r8,r11
+  3e:	cmp    rsi,r9
+  41:	je     53 <sum2d+0x53>
+  43:	lea    rax,[r8+r10*1]
+  47:	test   rdx,rdx
+  4a:	jg     28 <sum2d+0x28>
+  4c:	jmp    37 <sum2d+0x37>
+  4e:	mov    ecx,0x0
+  53:	mov    rax,rcx
+  56:	ret

@@ -1,0 +1,38 @@
+
+out/x86_O3/array_sum.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.array_sum:
+
+0000000000000000 <array_sum>:
+   0:	test   rsi,rsi
+   3:	jle    54 <array_sum+0x54>
+   5:	cmp    rsi,0x1
+   9:	je     57 <array_sum+0x57>
+   b:	mov    rdx,rsi
+   e:	mov    rax,rdi
+  11:	pxor   xmm0,xmm0
+  15:	shr    rdx,1
+  18:	shl    rdx,0x4
+  1c:	add    rdx,rdi
+  1f:	movdqu xmm2,XMMWORD PTR [rax]
+  23:	add    rax,0x10
+  27:	paddq  xmm0,xmm2
+  2b:	cmp    rdx,rax
+  2e:	jne    1f <array_sum+0x1f>
+  30:	movdqa xmm1,xmm0
+  34:	mov    rdx,rsi
+  37:	psrldq xmm1,0x8
+  3c:	and    rdx,0xfffffffffffffffe
+  40:	and    esi,0x1
+  43:	paddq  xmm0,xmm1
+  47:	movq   rax,xmm0
+  4c:	je     53 <array_sum+0x53>
+  4e:	add    rax,QWORD PTR [rdi+rdx*8]
+  52:	ret
+  53:	ret
+  54:	xor    eax,eax
+  56:	ret
+  57:	xor    edx,edx
+  59:	xor    eax,eax
+  5b:	jmp    4e <array_sum+0x4e>

@@ -1,0 +1,29 @@
+
+out/x86_O0/fib.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.fib:
+
+0000000000000000 <fib>:
+   0:	push   rbp
+   1:	mov    rbp,rsp
+   4:	push   rbx
+   5:	sub    rsp,0x18
+   9:	mov    QWORD PTR [rbp-0x18],rdi
+   d:	cmp    QWORD PTR [rbp-0x18],0x1
+  12:	jle    3c <fib+0x3c>
+  14:	mov    rax,QWORD PTR [rbp-0x18]
+  18:	sub    rax,0x1
+  1c:	mov    rdi,rax
+  1f:	call   24 <fib+0x24>
+  24:	mov    rbx,rax
+  27:	mov    rax,QWORD PTR [rbp-0x18]
+  2b:	sub    rax,0x2
+  2f:	mov    rdi,rax
+  32:	call   37 <fib+0x37>
+  37:	add    rax,rbx
+  3a:	jmp    40 <fib+0x40>
+  3c:	mov    rax,QWORD PTR [rbp-0x18]
+  40:	mov    rbx,QWORD PTR [rbp-0x8]
+  44:	leave
+  45:	ret

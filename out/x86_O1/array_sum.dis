@@ -1,0 +1,20 @@
+
+out/x86_O1/array_sum.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.array_sum:
+
+0000000000000000 <array_sum>:
+   0:	test   rsi,rsi
+   3:	jle    21 <array_sum+0x21>
+   5:	mov    rax,rdi
+   8:	lea    rcx,[rdi+rsi*8]
+   c:	mov    edx,0x0
+  11:	add    rdx,QWORD PTR [rax]
+  14:	add    rax,0x8
+  18:	cmp    rax,rcx
+  1b:	jne    11 <array_sum+0x11>
+  1d:	mov    rax,rdx
+  20:	ret
+  21:	mov    edx,0x0
+  26:	jmp    1d <array_sum+0x1d>

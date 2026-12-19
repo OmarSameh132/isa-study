@@ -1,0 +1,16 @@
+
+out/x86_Os/array_sum.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.array_sum:
+
+0000000000000000 <array_sum>:
+   0:	xor    eax,eax
+   2:	xor    edx,edx
+   4:	cmp    rax,rsi
+   7:	jge    12 <array_sum+0x12>
+   9:	add    rdx,QWORD PTR [rdi+rax*8]
+   d:	inc    rax
+  10:	jmp    4 <array_sum+0x4>
+  12:	mov    rax,rdx
+  15:	ret

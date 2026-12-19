@@ -1,0 +1,68 @@
+
+out/rv64g_O0/switch_case.o:     file format elf64-littleriscv
+
+
+Disassembly of section .text.switch_case:
+
+0000000000000000 <switch_case>:
+   0:	addi	sp,sp,-32
+   4:	sd	s0,24(sp)
+   8:	addi	s0,sp,32
+   c:	addi	a5,a0,0
+  10:	sw	a5,-20(s0)
+  14:	lw	a5,-20(s0)
+  18:	addiw	a4,a5,0
+  1c:	addi	a5,zero,8
+  20:	bltu	a5,a4,88 <.L2>
+  24:	lwu	a5,-20(s0)
+  28:	slli	a4,a5,0x2
+  2c:	lui	a5,0x0
+  30:	addi	a5,a5,0 # 0 <switch_case>
+  34:	add	a5,a4,a5
+  38:	lw	a5,0(a5)
+  3c:	jalr	zero,0(a5)
+
+0000000000000040 <.L12>:
+  40:	addi	a5,zero,11
+  44:	jal	zero,8c <.L13>
+
+0000000000000048 <.L11>:
+  48:	addi	a5,zero,23
+  4c:	jal	zero,8c <.L13>
+
+0000000000000050 <.L10>:
+  50:	addi	a5,zero,5
+  54:	jal	zero,8c <.L13>
+
+0000000000000058 <.L9>:
+  58:	addi	a5,zero,98
+  5c:	jal	zero,8c <.L13>
+
+0000000000000060 <.L8>:
+  60:	addi	a5,zero,42
+  64:	jal	zero,8c <.L13>
+
+0000000000000068 <.L7>:
+  68:	addi	a5,zero,7
+  6c:	jal	zero,8c <.L13>
+
+0000000000000070 <.L6>:
+  70:	addi	a5,zero,61
+  74:	jal	zero,8c <.L13>
+
+0000000000000078 <.L5>:
+  78:	addi	a5,zero,3
+  7c:	jal	zero,8c <.L13>
+
+0000000000000080 <.L3>:
+  80:	addi	a5,zero,77
+  84:	jal	zero,8c <.L13>
+
+0000000000000088 <.L2>:
+  88:	addi	a5,zero,-1
+
+000000000000008c <.L13>:
+  8c:	addi	a0,a5,0
+  90:	ld	s0,24(sp)
+  94:	addi	sp,sp,32
+  98:	jalr	zero,0(ra)

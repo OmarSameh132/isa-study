@@ -1,0 +1,16 @@
+
+out/x86_Os/bitcount.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.bitcount:
+
+0000000000000000 <bitcount>:
+   0:	xor    eax,eax
+   2:	test   rdi,rdi
+   5:	je     13 <bitcount+0x13>
+   7:	mov    edx,edi
+   9:	shr    rdi,1
+   c:	and    edx,0x1
+   f:	add    eax,edx
+  11:	jmp    2 <bitcount+0x2>
+  13:	ret

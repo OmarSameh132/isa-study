@@ -1,0 +1,11 @@
+out/x86_O0/collatz.o  :
+section           size   addr
+.text                0      0
+.data                0      0
+.bss                 0      0
+.text.collatz       75      0
+.comment            46      0
+.note.GNU-stack      0      0
+Total              121
+
+

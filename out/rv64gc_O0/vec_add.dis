@@ -1,0 +1,48 @@
+
+out/rv64gc_O0/vec_add.o:     file format elf64-littleriscv
+
+
+Disassembly of section .text.vec_add:
+
+0000000000000000 <vec_add>:
+   0:	c.addi16sp	sp,-64
+   2:	c.sdsp	s0,56(sp)
+   4:	c.addi4spn	s0,sp,64
+   6:	sd	a0,-40(s0)
+   a:	sd	a1,-48(s0)
+   e:	sd	a2,-56(s0)
+  12:	sd	a3,-64(s0)
+  16:	sd	zero,-24(s0)
+  1a:	c.j	54 <.L2>
+
+000000000000001c <.L3>:
+  1c:	ld	a5,-24(s0)
+  20:	c.slli	a5,0x2
+  22:	ld	a4,-48(s0)
+  26:	c.add	a5,a4
+  28:	c.lw	a3,0(a5)
+  2a:	ld	a5,-24(s0)
+  2e:	c.slli	a5,0x2
+  30:	ld	a4,-56(s0)
+  34:	c.add	a5,a4
+  36:	c.lw	a4,0(a5)
+  38:	ld	a5,-24(s0)
+  3c:	c.slli	a5,0x2
+  3e:	ld	a2,-40(s0)
+  42:	c.add	a5,a2
+  44:	c.addw	a4,a3
+  46:	c.addiw	a4,0
+  48:	c.sw	a4,0(a5)
+  4a:	ld	a5,-24(s0)
+  4e:	c.addi	a5,1
+  50:	sd	a5,-24(s0)
+
+0000000000000054 <.L2>:
+  54:	ld	a4,-24(s0)
+  58:	ld	a5,-64(s0)
+  5c:	blt	a4,a5,1c <.L3>
+  60:	c.addi	zero,0
+  62:	c.addi	zero,0
+  64:	c.ldsp	s0,56(sp)
+  66:	c.addi16sp	sp,64
+  68:	c.jr	ra

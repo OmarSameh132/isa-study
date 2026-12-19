@@ -1,0 +1,13 @@
+
+out/x86_Os/switch_case.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.switch_case:
+
+0000000000000000 <switch_case>:
+   0:	or     eax,0xffffffff
+   3:	cmp    edi,0x8
+   6:	ja     11 <switch_case+0x11>
+   8:	mov    edi,edi
+   a:	movsx  eax,BYTE PTR [rdi+0x0]
+  11:	ret

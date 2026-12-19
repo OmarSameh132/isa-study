@@ -1,0 +1,33 @@
+
+out/rv64g_Os/sum2d.o:     file format elf64-littleriscv
+
+
+Disassembly of section .text.sum2d:
+
+0000000000000000 <sum2d>:
+   0:	addi	a3,a0,0
+   4:	addi	a6,zero,0
+   8:	addi	a7,zero,0
+   c:	addi	a0,zero,0
+
+0000000000000010 <.L2>:
+  10:	bge	a7,a1,44 <.L1>
+  14:	slli	a5,a6,0x2
+  18:	add	a5,a3,a5
+  1c:	addi	a4,zero,0
+  20:	jal	zero,34 <.L5>
+
+0000000000000024 <.L3>:
+  24:	lw	t1,0(a5)
+  28:	addi	a4,a4,1
+  2c:	addi	a5,a5,4
+  30:	add	a0,a0,t1
+
+0000000000000034 <.L5>:
+  34:	blt	a4,a2,24 <.L3>
+  38:	addi	a7,a7,1
+  3c:	add	a6,a6,a2
+  40:	jal	zero,10 <.L2>
+
+0000000000000044 <.L1>:
+  44:	jalr	zero,0(ra)

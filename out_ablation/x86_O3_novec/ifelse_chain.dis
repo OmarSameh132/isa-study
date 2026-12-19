@@ -1,0 +1,29 @@
+
+out_ablation/x86_O3_novec/ifelse_chain.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.ifelse_chain:
+
+0000000000000000 <ifelse_chain>:
+   0:	cmp    edi,0x9
+   3:	jle    37 <ifelse_chain+0x37>
+   5:	cmp    edi,0x63
+   8:	jle    33 <ifelse_chain+0x33>
+   a:	cmp    edi,0x3e7
+  10:	jle    3b <ifelse_chain+0x3b>
+  12:	mov    eax,edi
+  14:	xor    eax,0x55
+  17:	cmp    edi,0x270f
+  1d:	jg     32 <ifelse_chain+0x32>
+  1f:	movsxd rax,edi
+  22:	sar    edi,0x1f
+  25:	imul   rax,rax,0x55555556
+  2c:	shr    rax,0x20
+  30:	sub    eax,edi
+  32:	ret
+  33:	lea    eax,[rdi+0x32]
+  36:	ret
+  37:	lea    eax,[rdi+rdi*1]
+  3a:	ret
+  3b:	lea    eax,[rdi-0x7]
+  3e:	ret

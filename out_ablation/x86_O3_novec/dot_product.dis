@@ -1,0 +1,23 @@
+
+out_ablation/x86_O3_novec/dot_product.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.dot_product:
+
+0000000000000000 <dot_product>:
+   0:	test   rdx,rdx
+   3:	jle    26 <dot_product+0x26>
+   5:	xor    eax,eax
+   7:	xor    r8d,r8d
+   a:	movsxd rcx,DWORD PTR [rdi+rax*4]
+   e:	movsxd r9,DWORD PTR [rsi+rax*4]
+  12:	add    rax,0x1
+  16:	imul   rcx,r9
+  1a:	add    r8,rcx
+  1d:	cmp    rdx,rax
+  20:	jne    a <dot_product+0xa>
+  22:	mov    rax,r8
+  25:	ret
+  26:	xor    r8d,r8d
+  29:	mov    rax,r8
+  2c:	ret

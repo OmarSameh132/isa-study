@@ -1,0 +1,24 @@
+
+out/rv64gc_O1/vec_add.o:     file format elf64-littleriscv
+
+
+Disassembly of section .text.vec_add:
+
+0000000000000000 <vec_add>:
+   0:	bge	zero,a3,1c <.L1>
+   4:	c.mv	a5,a1
+   6:	c.slli	a3,0x2
+   8:	c.add	a1,a3
+
+000000000000000a <.L3>:
+   a:	c.lw	a3,0(a5)
+   c:	c.lw	a4,0(a2)
+   e:	c.addw	a4,a3
+  10:	c.sw	a4,0(a0)
+  12:	c.addi	a5,4
+  14:	c.addi	a2,4
+  16:	c.addi	a0,4
+  18:	bne	a5,a1,a <.L3>
+
+000000000000001c <.L1>:
+  1c:	c.jr	ra

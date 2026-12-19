@@ -1,0 +1,18 @@
+
+out_ablation/x86_O3_novec/array_sum.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.array_sum:
+
+0000000000000000 <array_sum>:
+   0:	test   rsi,rsi
+   3:	jle    18 <array_sum+0x18>
+   5:	lea    rdx,[rdi+rsi*8]
+   9:	xor    eax,eax
+   b:	add    rax,QWORD PTR [rdi]
+   e:	add    rdi,0x8
+  12:	cmp    rdx,rdi
+  15:	jne    b <array_sum+0xb>
+  17:	ret
+  18:	xor    eax,eax
+  1a:	ret

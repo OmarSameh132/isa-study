@@ -1,0 +1,37 @@
+
+out/rv64gc_Os/call_chain.o:     file format elf64-littleriscv
+
+
+Disassembly of section .text.leaf1:
+
+0000000000000000 <leaf1>:
+   0:	c.li	a5,3
+   2:	mul	a0,a0,a5
+   6:	c.addi	a0,1
+   8:	c.jr	ra
+
+Disassembly of section .text.leaf2:
+
+0000000000000000 <leaf2>:
+   0:	mul	a0,a0,a0
+   4:	c.addi	a0,-5
+   6:	c.jr	ra
+
+Disassembly of section .text.call_chain:
+
+0000000000000000 <call_chain>:
+   0:	c.addi	sp,-16
+   2:	c.sdsp	s0,0(sp)
+   4:	c.mv	s0,a0
+   6:	c.addi	a0,1
+   8:	c.sdsp	ra,8(sp)
+   a:	auipc	ra,0x0
+   e:	jalr	ra,0(ra) # a <call_chain+0xa>
+  12:	c.li	a5,3
+  14:	mul	s0,s0,a5
+  18:	c.ldsp	ra,8(sp)
+  1a:	c.addi	s0,1
+  1c:	c.add	a0,s0
+  1e:	c.ldsp	s0,0(sp)
+  20:	c.addi	sp,16
+  22:	c.jr	ra

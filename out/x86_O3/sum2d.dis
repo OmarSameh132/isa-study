@@ -1,0 +1,88 @@
+
+out/x86_O3/sum2d.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.sum2d:
+
+0000000000000000 <sum2d>:
+   0:	mov    r11,rsi
+   3:	test   rsi,rsi
+   6:	jle    105 <sum2d+0x105>
+   c:	push   r14
+   e:	mov    r14,rdx
+  11:	mov    r10,rdi
+  14:	mov    r8,rdi
+  17:	push   r13
+  19:	mov    r13,rdx
+  1c:	mov    rsi,rdx
+  1f:	and    r14,0xfffffffffffffffc
+  23:	push   r12
+  25:	xor    edi,edi
+  27:	lea    r12,[rdx-0x1]
+  2b:	xor    r9d,r9d
+  2e:	push   rbp
+  2f:	xor    ecx,ecx
+  31:	lea    rbp,[rdx*4+0x0]
+  39:	pxor   xmm4,xmm4
+  3d:	push   rbx
+  3e:	mov    rbx,rdx
+  41:	and    r13d,0x3
+  45:	shr    rbx,0x2
+  49:	shl    rbx,0x4
+  4d:	test   rsi,rsi
+  50:	jle    e2 <sum2d+0xe2>
+  56:	cmp    r12,0x2
+  5a:	jbe    101 <sum2d+0x101>
+  60:	lea    rdx,[rbx+r8*1]
+  64:	mov    rax,r8
+  67:	pxor   xmm1,xmm1
+  6b:	movdqu xmm0,XMMWORD PTR [rax]
+  6f:	movdqa xmm2,xmm4
+  73:	add    rax,0x10
+  77:	pcmpgtd xmm2,xmm0
+  7b:	movdqa xmm3,xmm0
+  7f:	punpckldq xmm3,xmm2
+  83:	punpckhdq xmm0,xmm2
+  87:	paddq  xmm1,xmm3
+  8b:	paddq  xmm1,xmm0
+  8f:	cmp    rax,rdx
+  92:	jne    6b <sum2d+0x6b>
+  94:	movdqa xmm0,xmm1
+  98:	psrldq xmm0,0x8
+  9d:	paddq  xmm1,xmm0
+  a1:	movq   rax,xmm1
+  a6:	add    rcx,rax
+  a9:	mov    rax,r14
+  ac:	test   r13,r13
+  af:	je     e2 <sum2d+0xe2>
+  b1:	lea    rdx,[rdi+rax*1]
+  b5:	movsxd rdx,DWORD PTR [r10+rdx*4]
+  b9:	add    rcx,rdx
+  bc:	lea    rdx,[rax+0x1]
+  c0:	cmp    rsi,rdx
+  c3:	jle    e2 <sum2d+0xe2>
+  c5:	add    rdx,rdi
+  c8:	add    rax,0x2
+  cc:	movsxd rdx,DWORD PTR [r10+rdx*4]
+  d0:	add    rcx,rdx
+  d3:	cmp    rsi,rax
+  d6:	jle    e2 <sum2d+0xe2>
+  d8:	add    rax,rdi
+  db:	movsxd rax,DWORD PTR [r10+rax*4]
+  df:	add    rcx,rax
+  e2:	add    r9,0x1
+  e6:	add    rdi,rsi
+  e9:	add    r8,rbp
+  ec:	cmp    r11,r9
+  ef:	jne    4d <sum2d+0x4d>
+  f5:	pop    rbx
+  f6:	mov    rax,rcx
+  f9:	pop    rbp
+  fa:	pop    r12
+  fc:	pop    r13
+  fe:	pop    r14
+ 100:	ret
+ 101:	xor    eax,eax
+ 103:	jmp    b1 <sum2d+0xb1>
+ 105:	xor    eax,eax
+ 107:	ret

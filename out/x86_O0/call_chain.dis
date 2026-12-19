@@ -1,0 +1,50 @@
+
+out/x86_O0/call_chain.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.leaf1:
+
+0000000000000000 <leaf1>:
+   0:	push   rbp
+   1:	mov    rbp,rsp
+   4:	mov    QWORD PTR [rbp-0x8],rdi
+   8:	mov    rdx,QWORD PTR [rbp-0x8]
+   c:	mov    rax,rdx
+   f:	add    rax,rax
+  12:	add    rax,rdx
+  15:	add    rax,0x1
+  19:	pop    rbp
+  1a:	ret
+
+Disassembly of section .text.leaf2:
+
+0000000000000000 <leaf2>:
+   0:	push   rbp
+   1:	mov    rbp,rsp
+   4:	mov    QWORD PTR [rbp-0x8],rdi
+   8:	mov    rax,QWORD PTR [rbp-0x8]
+   c:	imul   rax,rax
+  10:	sub    rax,0x5
+  14:	pop    rbp
+  15:	ret
+
+Disassembly of section .text.call_chain:
+
+0000000000000000 <call_chain>:
+   0:	push   rbp
+   1:	mov    rbp,rsp
+   4:	push   rbx
+   5:	sub    rsp,0x8
+   9:	mov    QWORD PTR [rbp-0x10],rdi
+   d:	mov    rax,QWORD PTR [rbp-0x10]
+  11:	mov    rdi,rax
+  14:	call   19 <call_chain+0x19>
+  19:	mov    rbx,rax
+  1c:	mov    rax,QWORD PTR [rbp-0x10]
+  20:	add    rax,0x1
+  24:	mov    rdi,rax
+  27:	call   2c <call_chain+0x2c>
+  2c:	add    rax,rbx
+  2f:	mov    rbx,QWORD PTR [rbp-0x8]
+  33:	leave
+  34:	ret

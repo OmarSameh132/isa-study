@@ -1,0 +1,36 @@
+
+out/x86_O0/switch_case.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.switch_case:
+
+0000000000000000 <switch_case>:
+   0:	push   rbp
+   1:	mov    rbp,rsp
+   4:	mov    DWORD PTR [rbp-0x4],edi
+   7:	cmp    DWORD PTR [rbp-0x4],0x8
+   b:	ja     59 <switch_case+0x59>
+   d:	mov    eax,DWORD PTR [rbp-0x4]
+  10:	mov    rax,QWORD PTR [rax*8+0x0]
+  18:	jmp    rax
+  1a:	mov    eax,0xb
+  1f:	jmp    5e <switch_case+0x5e>
+  21:	mov    eax,0x17
+  26:	jmp    5e <switch_case+0x5e>
+  28:	mov    eax,0x5
+  2d:	jmp    5e <switch_case+0x5e>
+  2f:	mov    eax,0x62
+  34:	jmp    5e <switch_case+0x5e>
+  36:	mov    eax,0x2a
+  3b:	jmp    5e <switch_case+0x5e>
+  3d:	mov    eax,0x7
+  42:	jmp    5e <switch_case+0x5e>
+  44:	mov    eax,0x3d
+  49:	jmp    5e <switch_case+0x5e>
+  4b:	mov    eax,0x3
+  50:	jmp    5e <switch_case+0x5e>
+  52:	mov    eax,0x4d
+  57:	jmp    5e <switch_case+0x5e>
+  59:	mov    eax,0xffffffff
+  5e:	pop    rbp
+  5f:	ret

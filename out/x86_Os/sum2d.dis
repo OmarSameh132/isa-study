@@ -1,0 +1,25 @@
+
+out/x86_Os/sum2d.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.sum2d:
+
+0000000000000000 <sum2d>:
+   0:	xor    r8d,r8d
+   3:	xor    r9d,r9d
+   6:	xor    ecx,ecx
+   8:	cmp    r9,rsi
+   b:	jge    2c <sum2d+0x2c>
+   d:	lea    r10,[rdi+r8*4]
+  11:	xor    eax,eax
+  13:	cmp    rax,rdx
+  16:	jge    24 <sum2d+0x24>
+  18:	movsxd r11,DWORD PTR [r10+rax*4]
+  1c:	inc    rax
+  1f:	add    rcx,r11
+  22:	jmp    13 <sum2d+0x13>
+  24:	inc    r9
+  27:	add    r8,rdx
+  2a:	jmp    8 <sum2d+0x8>
+  2c:	mov    rax,rcx
+  2f:	ret

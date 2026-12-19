@@ -1,0 +1,11 @@
+out_ablation/x86_O3_novec/sum2d.o  :
+section           size   addr
+.text                0      0
+.data                0      0
+.bss                 0      0
+.text.sum2d         70      0
+.comment            46      0
+.note.GNU-stack      0      0
+Total              116
+
+

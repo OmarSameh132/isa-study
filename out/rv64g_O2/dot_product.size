@@ -1,0 +1,13 @@
+out/rv64g_O2/dot_product.o  :
+section             size   addr
+.text                  0      0
+.data                  0      0
+.bss                   0      0
+.text.dot_product     60      0
+.comment              46      0
+.note.GNU-stack        0      0
+.eh_frame             40      0
+.riscv.attributes     78      0
+Total                224
+
+

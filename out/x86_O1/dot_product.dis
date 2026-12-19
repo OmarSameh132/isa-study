@@ -1,0 +1,22 @@
+
+out/x86_O1/dot_product.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.dot_product:
+
+0000000000000000 <dot_product>:
+   0:	test   rdx,rdx
+   3:	jle    2c <dot_product+0x2c>
+   5:	mov    eax,0x0
+   a:	mov    r8d,0x0
+  10:	movsxd rcx,DWORD PTR [rdi+rax*4]
+  14:	movsxd r9,DWORD PTR [rsi+rax*4]
+  18:	imul   rcx,r9
+  1c:	add    r8,rcx
+  1f:	add    rax,0x1
+  23:	cmp    rdx,rax
+  26:	jne    10 <dot_product+0x10>
+  28:	mov    rax,r8
+  2b:	ret
+  2c:	mov    r8d,0x0
+  32:	jmp    28 <dot_product+0x28>

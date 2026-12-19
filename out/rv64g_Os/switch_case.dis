@@ -1,0 +1,20 @@
+
+out/rv64g_Os/switch_case.o:     file format elf64-littleriscv
+
+
+Disassembly of section .text.switch_case:
+
+0000000000000000 <switch_case>:
+   0:	addi	a5,zero,8
+   4:	bltu	a5,a0,24 <.L3>
+   8:	slli	a0,a0,0x20
+   c:	lui	a5,0x0
+  10:	srli	a0,a0,0x20
+  14:	addi	a5,a5,0 # 0 <switch_case>
+  18:	add	a5,a5,a0
+  1c:	lb	a0,0(a5)
+  20:	jalr	zero,0(ra)
+
+0000000000000024 <.L3>:
+  24:	addi	a0,zero,-1
+  28:	jalr	zero,0(ra)

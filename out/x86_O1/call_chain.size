@@ -1,0 +1,13 @@
+out/x86_O1/call_chain.o  :
+section            size   addr
+.text                 0      0
+.data                 0      0
+.bss                  0      0
+.text.leaf1           6      0
+.text.leaf2           9      0
+.text.call_chain     26      0
+.comment             46      0
+.note.GNU-stack       0      0
+Total                87
+
+

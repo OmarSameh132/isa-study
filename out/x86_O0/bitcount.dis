@@ -1,0 +1,24 @@
+
+out/x86_O0/bitcount.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.bitcount:
+
+0000000000000000 <bitcount>:
+   0:	push   rbp
+   1:	mov    rbp,rsp
+   4:	mov    QWORD PTR [rbp-0x18],rdi
+   8:	mov    DWORD PTR [rbp-0x4],0x0
+   f:	jmp    26 <bitcount+0x26>
+  11:	mov    rax,QWORD PTR [rbp-0x18]
+  15:	and    eax,0x1
+  18:	mov    edx,eax
+  1a:	mov    eax,DWORD PTR [rbp-0x4]
+  1d:	add    eax,edx
+  1f:	mov    DWORD PTR [rbp-0x4],eax
+  22:	shr    QWORD PTR [rbp-0x18],1
+  26:	cmp    QWORD PTR [rbp-0x18],0x0
+  2b:	jne    11 <bitcount+0x11>
+  2d:	mov    eax,DWORD PTR [rbp-0x4]
+  30:	pop    rbp
+  31:	ret

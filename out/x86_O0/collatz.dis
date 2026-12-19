@@ -1,0 +1,30 @@
+
+out/x86_O0/collatz.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.collatz:
+
+0000000000000000 <collatz>:
+   0:	push   rbp
+   1:	mov    rbp,rsp
+   4:	mov    QWORD PTR [rbp-0x18],rdi
+   8:	mov    QWORD PTR [rbp-0x8],0x0
+  10:	jmp    3e <collatz+0x3e>
+  12:	mov    rax,QWORD PTR [rbp-0x18]
+  16:	and    eax,0x1
+  19:	test   rax,rax
+  1c:	je     35 <collatz+0x35>
+  1e:	mov    rdx,QWORD PTR [rbp-0x18]
+  22:	mov    rax,rdx
+  25:	add    rax,rax
+  28:	add    rax,rdx
+  2b:	add    rax,0x1
+  2f:	mov    QWORD PTR [rbp-0x18],rax
+  33:	jmp    39 <collatz+0x39>
+  35:	shr    QWORD PTR [rbp-0x18],1
+  39:	add    QWORD PTR [rbp-0x8],0x1
+  3e:	cmp    QWORD PTR [rbp-0x18],0x1
+  43:	jne    12 <collatz+0x12>
+  45:	mov    rax,QWORD PTR [rbp-0x8]
+  49:	pop    rbp
+  4a:	ret

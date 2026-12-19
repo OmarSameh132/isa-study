@@ -1,0 +1,14 @@
+out/rv64g_O0/switch_case.o  :
+section             size   addr
+.text                  0      0
+.data                  0      0
+.bss                   0      0
+.text.switch_case    156      0
+.rodata               36      0
+.comment              46      0
+.note.GNU-stack        0      0
+.eh_frame             56      0
+.riscv.attributes     78      0
+Total                372
+
+

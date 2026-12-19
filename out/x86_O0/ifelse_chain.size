@@ -1,0 +1,11 @@
+out/x86_O0/ifelse_chain.o  :
+section              size   addr
+.text                   0      0
+.data                   0      0
+.bss                    0      0
+.text.ifelse_chain     95      0
+.comment               46      0
+.note.GNU-stack         0      0
+Total                 141
+
+

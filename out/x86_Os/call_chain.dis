@@ -1,0 +1,27 @@
+
+out/x86_Os/call_chain.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.leaf1:
+
+0000000000000000 <leaf1>:
+   0:	lea    rax,[rdi+rdi*2]
+   4:	inc    rax
+   7:	ret
+
+Disassembly of section .text.leaf2:
+
+0000000000000000 <leaf2>:
+   0:	imul   rdi,rdi
+   4:	lea    rax,[rdi-0x5]
+   8:	ret
+
+Disassembly of section .text.call_chain:
+
+0000000000000000 <call_chain>:
+   0:	mov    rdx,rdi
+   3:	lea    rdi,[rdi+0x1]
+   7:	call   c <call_chain+0xc>
+   c:	lea    rdx,[rdx+rdx*2]
+  10:	lea    rax,[rdx+rax*1+0x1]
+  15:	ret

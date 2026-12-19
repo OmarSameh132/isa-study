@@ -1,0 +1,22 @@
+
+out/rv64gc_Os/array_sum.o:     file format elf64-littleriscv
+
+
+Disassembly of section .text.array_sum:
+
+0000000000000000 <array_sum>:
+   0:	c.mv	a4,a0
+   2:	c.li	a5,0
+   4:	c.li	a0,0
+
+0000000000000006 <.L2>:
+   6:	blt	a5,a1,c <.L3>
+   a:	c.jr	ra
+
+000000000000000c <.L3>:
+   c:	slli	a3,a5,0x3
+  10:	c.add	a3,a4
+  12:	c.ld	a3,0(a3)
+  14:	c.addi	a5,1
+  16:	c.add	a0,a3
+  18:	c.j	6 <.L2>

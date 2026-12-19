@@ -1,0 +1,39 @@
+
+out/x86_O0/vec_add.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.vec_add:
+
+0000000000000000 <vec_add>:
+   0:	push   rbp
+   1:	mov    rbp,rsp
+   4:	mov    QWORD PTR [rbp-0x18],rdi
+   8:	mov    QWORD PTR [rbp-0x20],rsi
+   c:	mov    QWORD PTR [rbp-0x28],rdx
+  10:	mov    QWORD PTR [rbp-0x30],rcx
+  14:	mov    QWORD PTR [rbp-0x8],0x0
+  1c:	jmp    64 <vec_add+0x64>
+  1e:	mov    rax,QWORD PTR [rbp-0x8]
+  22:	lea    rdx,[rax*4+0x0]
+  2a:	mov    rax,QWORD PTR [rbp-0x20]
+  2e:	add    rax,rdx
+  31:	mov    ecx,DWORD PTR [rax]
+  33:	mov    rax,QWORD PTR [rbp-0x8]
+  37:	lea    rdx,[rax*4+0x0]
+  3f:	mov    rax,QWORD PTR [rbp-0x28]
+  43:	add    rax,rdx
+  46:	mov    edx,DWORD PTR [rax]
+  48:	mov    rax,QWORD PTR [rbp-0x8]
+  4c:	lea    rsi,[rax*4+0x0]
+  54:	mov    rax,QWORD PTR [rbp-0x18]
+  58:	add    rax,rsi
+  5b:	add    edx,ecx
+  5d:	mov    DWORD PTR [rax],edx
+  5f:	add    QWORD PTR [rbp-0x8],0x1
+  64:	mov    rax,QWORD PTR [rbp-0x8]
+  68:	cmp    rax,QWORD PTR [rbp-0x30]
+  6c:	jl     1e <vec_add+0x1e>
+  6e:	nop
+  6f:	nop
+  70:	pop    rbp
+  71:	ret

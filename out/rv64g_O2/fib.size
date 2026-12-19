@@ -1,0 +1,13 @@
+out/rv64g_O2/fib.o  :
+section             size   addr
+.text                  0      0
+.data                  0      0
+.bss                   0      0
+.text.fib           1152      0
+.comment              46      0
+.note.GNU-stack        0      0
+.eh_frame            168      0
+.riscv.attributes     78      0
+Total               1444
+
+

@@ -1,0 +1,67 @@
+
+out/x86_O0/bubble_sort.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.bubble_sort:
+
+0000000000000000 <bubble_sort>:
+   0:	push   rbp
+   1:	mov    rbp,rsp
+   4:	mov    QWORD PTR [rbp-0x28],rdi
+   8:	mov    QWORD PTR [rbp-0x30],rsi
+   c:	mov    QWORD PTR [rbp-0x8],0x0
+  14:	jmp    da <bubble_sort+0xda>
+  19:	mov    QWORD PTR [rbp-0x10],0x0
+  21:	jmp    bf <bubble_sort+0xbf>
+  26:	mov    rax,QWORD PTR [rbp-0x10]
+  2a:	lea    rdx,[rax*4+0x0]
+  32:	mov    rax,QWORD PTR [rbp-0x28]
+  36:	add    rax,rdx
+  39:	mov    edx,DWORD PTR [rax]
+  3b:	mov    rax,QWORD PTR [rbp-0x10]
+  3f:	add    rax,0x1
+  43:	lea    rcx,[rax*4+0x0]
+  4b:	mov    rax,QWORD PTR [rbp-0x28]
+  4f:	add    rax,rcx
+  52:	mov    eax,DWORD PTR [rax]
+  54:	cmp    edx,eax
+  56:	jle    ba <bubble_sort+0xba>
+  58:	mov    rax,QWORD PTR [rbp-0x10]
+  5c:	lea    rdx,[rax*4+0x0]
+  64:	mov    rax,QWORD PTR [rbp-0x28]
+  68:	add    rax,rdx
+  6b:	mov    eax,DWORD PTR [rax]
+  6d:	mov    DWORD PTR [rbp-0x14],eax
+  70:	mov    rax,QWORD PTR [rbp-0x10]
+  74:	add    rax,0x1
+  78:	lea    rdx,[rax*4+0x0]
+  80:	mov    rax,QWORD PTR [rbp-0x28]
+  84:	add    rax,rdx
+  87:	mov    rdx,QWORD PTR [rbp-0x10]
+  8b:	lea    rcx,[rdx*4+0x0]
+  93:	mov    rdx,QWORD PTR [rbp-0x28]
+  97:	add    rdx,rcx
+  9a:	mov    eax,DWORD PTR [rax]
+  9c:	mov    DWORD PTR [rdx],eax
+  9e:	mov    rax,QWORD PTR [rbp-0x10]
+  a2:	add    rax,0x1
+  a6:	lea    rdx,[rax*4+0x0]
+  ae:	mov    rax,QWORD PTR [rbp-0x28]
+  b2:	add    rdx,rax
+  b5:	mov    eax,DWORD PTR [rbp-0x14]
+  b8:	mov    DWORD PTR [rdx],eax
+  ba:	add    QWORD PTR [rbp-0x10],0x1
+  bf:	mov    rax,QWORD PTR [rbp-0x30]
+  c3:	sub    rax,0x1
+  c7:	sub    rax,QWORD PTR [rbp-0x8]
+  cb:	cmp    QWORD PTR [rbp-0x10],rax
+  cf:	jl     26 <bubble_sort+0x26>
+  d5:	add    QWORD PTR [rbp-0x8],0x1
+  da:	mov    rax,QWORD PTR [rbp-0x30]
+  de:	sub    rax,0x1
+  e2:	cmp    QWORD PTR [rbp-0x8],rax
+  e6:	jl     19 <bubble_sort+0x19>
+  ec:	nop
+  ed:	nop
+  ee:	pop    rbp
+  ef:	ret

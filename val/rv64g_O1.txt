@@ -1,0 +1,36 @@
+arith_mix 3546182083586432037
+bitcount 32
+array_sum 14
+sum2d 78
+collatz 111
+switch -1 -1
+switch 0 11
+switch 1 23
+switch 2 5
+switch 3 98
+switch 4 42
+switch 5 7
+switch 6 61
+switch 7 3
+switch 8 77
+switch 9 -1
+ifelse 3 6
+ifelse 50 100
+ifelse 500 493
+ifelse 5000 1666
+ifelse 50000 49925
+vec 10
+vec 6
+vec 10
+vec 5
+vec 13
+vec 8
+dot 94
+sort 1
+sort 2
+sort 4
+sort 7
+sort 8
+sort 9
+fib 6765
+chain 81

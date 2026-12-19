@@ -1,0 +1,62 @@
+
+out/rv64gc_O0/call_chain.o:     file format elf64-littleriscv
+
+
+Disassembly of section .text.leaf1:
+
+0000000000000000 <leaf1>:
+   0:	c.addi	sp,-32
+   2:	c.sdsp	s0,24(sp)
+   4:	c.addi4spn	s0,sp,32
+   6:	sd	a0,-24(s0)
+   a:	ld	a4,-24(s0)
+   e:	c.mv	a5,a4
+  10:	c.slli	a5,0x1
+  12:	c.add	a5,a4
+  14:	c.addi	a5,1
+  16:	c.mv	a0,a5
+  18:	c.ldsp	s0,24(sp)
+  1a:	c.addi16sp	sp,32
+  1c:	c.jr	ra
+
+Disassembly of section .text.leaf2:
+
+0000000000000000 <leaf2>:
+   0:	c.addi	sp,-32
+   2:	c.sdsp	s0,24(sp)
+   4:	c.addi4spn	s0,sp,32
+   6:	sd	a0,-24(s0)
+   a:	ld	a5,-24(s0)
+   e:	mul	a5,a5,a5
+  12:	c.addi	a5,-5
+  14:	c.mv	a0,a5
+  16:	c.ldsp	s0,24(sp)
+  18:	c.addi16sp	sp,32
+  1a:	c.jr	ra
+
+Disassembly of section .text.call_chain:
+
+0000000000000000 <call_chain>:
+   0:	c.addi16sp	sp,-48
+   2:	c.sdsp	ra,40(sp)
+   4:	c.sdsp	s0,32(sp)
+   6:	c.sdsp	s1,24(sp)
+   8:	c.addi4spn	s0,sp,48
+   a:	sd	a0,-40(s0)
+   e:	ld	a0,-40(s0)
+  12:	auipc	ra,0x0
+  16:	jalr	ra,0(ra) # 12 <call_chain+0x12>
+  1a:	c.mv	s1,a0
+  1c:	ld	a5,-40(s0)
+  20:	c.addi	a5,1
+  22:	c.mv	a0,a5
+  24:	auipc	ra,0x0
+  28:	jalr	ra,0(ra) # 24 <call_chain+0x24>
+  2c:	c.mv	a5,a0
+  2e:	c.add	a5,s1
+  30:	c.mv	a0,a5
+  32:	c.ldsp	ra,40(sp)
+  34:	c.ldsp	s0,32(sp)
+  36:	c.ldsp	s1,24(sp)
+  38:	c.addi16sp	sp,48
+  3a:	c.jr	ra

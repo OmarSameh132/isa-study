@@ -1,0 +1,15 @@
+out/rv64gc_O0/call_chain.o  :
+section             size   addr
+.text                  0      0
+.data                  0      0
+.bss                   0      0
+.text.leaf1           30      0
+.text.leaf2           28      0
+.text.call_chain      60      0
+.comment              46      0
+.note.GNU-stack        0      0
+.eh_frame            136      0
+.riscv.attributes     83      0
+Total                383
+
+

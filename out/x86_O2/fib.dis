@@ -1,0 +1,316 @@
+
+out/x86_O2/fib.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.fib:
+
+0000000000000000 <fib>:
+   0:	push   r15
+   2:	mov    r15,rdi
+   5:	push   r14
+   7:	push   r13
+   9:	push   r12
+   b:	push   rbp
+   c:	push   rbx
+   d:	sub    rsp,0xc8
+  14:	cmp    rdi,0x1
+  18:	jle    499 <fib+0x499>
+  1e:	lea    rax,[rdi-0x1]
+  22:	mov    r14,rdi
+  25:	xor    ebx,ebx
+  27:	mov    rbp,rdi
+  2a:	mov    rdx,rax
+  2d:	and    rdx,0xfffffffffffffffe
+  31:	sub    r14,rdx
+  34:	mov    r13,r14
+  37:	mov    r12,rax
+  3a:	cmp    rbp,r13
+  3d:	je     495 <fib+0x495>
+  43:	sub    rbp,0x2
+  47:	mov    rdi,r12
+  4a:	mov    QWORD PTR [rsp+0x50],rbx
+  4f:	xor    r15d,r15d
+  52:	mov    rax,rbp
+  55:	mov    rbx,rbp
+  58:	mov    rbp,r13
+  5b:	and    rax,0xfffffffffffffffe
+  5f:	sub    rdi,rax
+  62:	mov    rax,r12
+  65:	mov    QWORD PTR [rsp+0x80],rdi
+  6d:	mov    rdi,QWORD PTR [rsp+0x80]
+  75:	lea    rdx,[rax-0x1]
+  79:	mov    r13,rdx
+  7c:	cmp    rax,rdi
+  7f:	je     4ae <fib+0x4ae>
+  85:	sub    rax,0x2
+  89:	mov    rdi,r13
+  8c:	xor    r14d,r14d
+  8f:	mov    rdx,rax
+  92:	mov    rcx,rax
+  95:	mov    rax,rbx
+  98:	mov    rbx,r15
+  9b:	and    rdx,0xfffffffffffffffe
+  9f:	mov    r15,rax
+  a2:	sub    rdi,rdx
+  a5:	mov    QWORD PTR [rsp+0x78],rdi
+  aa:	lea    rdx,[r13-0x1]
+  ae:	mov    r8,rdx
+  b1:	cmp    QWORD PTR [rsp+0x78],r13
+  b6:	je     474 <fib+0x474>
+  bc:	sub    r13,0x2
+  c0:	mov    rax,rdx
+  c3:	mov    QWORD PTR [rsp+0x58],r14
+  c8:	xor    r12d,r12d
+  cb:	mov    rsi,r13
+  ce:	mov    QWORD PTR [rsp+0x60],rbp
+  d3:	mov    rdi,rcx
+  d6:	mov    rbp,rbx
+  d9:	and    rsi,0xfffffffffffffffe
+  dd:	mov    rbx,r13
+  e0:	mov    r13,r15
+  e3:	sub    rax,rsi
+  e6:	mov    QWORD PTR [rsp+0x70],rax
+  eb:	lea    rsi,[r8-0x1]
+  ef:	mov    r10,rsi
+  f2:	cmp    QWORD PTR [rsp+0x70],r8
+  f7:	je     430 <fib+0x430>
+  fd:	lea    rsi,[r8-0x2]
+ 101:	mov    r15,r10
+ 104:	xor    r14d,r14d
+ 107:	mov    r11,rdi
+ 10a:	mov    rcx,rsi
+ 10d:	mov    QWORD PTR [rsp+0x68],rsi
+ 112:	mov    rdx,rbx
+ 115:	mov    rsi,rbp
+ 118:	and    rcx,0xfffffffffffffffe
+ 11c:	sub    r15,rcx
+ 11f:	mov    rcx,r12
+ 122:	mov    r12,r13
+ 125:	mov    r13,r10
+ 128:	lea    r8,[r13-0x1]
+ 12c:	cmp    r15,r13
+ 12f:	je     3eb <fib+0x3eb>
+ 135:	sub    r13,0x2
+ 139:	mov    r10,r8
+ 13c:	xor    ebp,ebp
+ 13e:	mov    rdi,rdx
+ 141:	mov    rax,r13
+ 144:	mov    QWORD PTR [rsp+0x8],r13
+ 149:	and    rax,0xfffffffffffffffe
+ 14d:	sub    r10,rax
+ 150:	mov    QWORD PTR [rsp+0x20],r10
+ 155:	mov    r10,rcx
+ 158:	mov    rcx,r8
+ 15b:	lea    rax,[rcx-0x1]
+ 15f:	mov    rbx,rax
+ 162:	cmp    QWORD PTR [rsp+0x20],rcx
+ 167:	je     3c3 <fib+0x3c3>
+ 16d:	lea    r8,[rcx-0x2]
+ 171:	lea    rdx,[rcx-0x4]
+ 175:	mov    rax,r8
+ 178:	lea    r9,[rcx-0x5]
+ 17c:	lea    r13,[rcx-0x3]
+ 180:	mov    QWORD PTR [rsp+0x10],rdx
+ 185:	and    rax,0xfffffffffffffffe
+ 189:	mov    rcx,rbx
+ 18c:	sub    rcx,rax
+ 18f:	xor    eax,eax
+ 191:	mov    QWORD PTR [rsp+0x40],rcx
+ 196:	mov    rcx,r9
+ 199:	mov    r9,rax
+ 19c:	mov    rax,r13
+ 19f:	mov    rdx,QWORD PTR [rsp+0x40]
+ 1a4:	cmp    rbx,rdx
+ 1a7:	je     407 <fib+0x407>
+ 1ad:	mov    rdx,rax
+ 1b0:	lea    r13,[rbx-0x4]
+ 1b4:	mov    QWORD PTR [rsp+0x28],rsi
+ 1b9:	mov    rsi,rax
+ 1bc:	and    rdx,0xfffffffffffffffe
+ 1c0:	mov    QWORD PTR [rsp+0x30],r10
+ 1c5:	mov    r10,rdi
+ 1c8:	sub    r13,rdx
+ 1cb:	mov    rdx,QWORD PTR [rsp+0x10]
+ 1d0:	mov    QWORD PTR [rsp+0x38],r12
+ 1d5:	mov    r12,rbx
+ 1d8:	mov    QWORD PTR [rsp+0x18],r13
+ 1dd:	lea    r13,[rbx-0x6]
+ 1e1:	and    rdx,0xfffffffffffffffe
+ 1e5:	mov    QWORD PTR [rsp],0x0
+ 1ed:	sub    r13,rdx
+ 1f0:	mov    QWORD PTR [rsp+0x48],r13
+ 1f5:	mov    r13,rcx
+ 1f8:	lea    rdx,[r13+0x2]
+ 1fc:	cmp    QWORD PTR [rsp+0x18],r13
+ 201:	je     2c1 <fib+0x2c1>
+ 207:	xor    ebx,ebx
+ 209:	lea    rdi,[rdx-0x1]
+ 20d:	mov    QWORD PTR [rsp+0xb8],r8
+ 215:	mov    QWORD PTR [rsp+0xb0],r10
+ 21d:	mov    QWORD PTR [rsp+0xa8],r11
+ 225:	mov    QWORD PTR [rsp+0xa0],rsi
+ 22d:	mov    QWORD PTR [rsp+0x98],rcx
+ 235:	mov    QWORD PTR [rsp+0x90],r9
+ 23d:	mov    QWORD PTR [rsp+0x88],rdx
+ 245:	call   24a <fib+0x24a>
+ 24a:	mov    rdx,QWORD PTR [rsp+0x88]
+ 252:	mov    r9,QWORD PTR [rsp+0x90]
+ 25a:	add    rbx,rax
+ 25d:	mov    rcx,QWORD PTR [rsp+0x98]
+ 265:	mov    rsi,QWORD PTR [rsp+0xa0]
+ 26d:	sub    rdx,0x2
+ 271:	mov    r11,QWORD PTR [rsp+0xa8]
+ 279:	mov    r10,QWORD PTR [rsp+0xb0]
+ 281:	cmp    rdx,0x1
+ 285:	mov    r8,QWORD PTR [rsp+0xb8]
+ 28d:	jg     209 <fib+0x209>
+ 293:	mov    rax,r13
+ 296:	and    eax,0x1
+ 299:	add    rax,rbx
+ 29c:	add    QWORD PTR [rsp],rax
+ 2a0:	lea    rax,[r13-0x2]
+ 2a4:	cmp    QWORD PTR [rsp+0x48],rax
+ 2a9:	je     44e <fib+0x44e>
+ 2af:	mov    r13,rax
+ 2b2:	lea    rdx,[r13+0x2]
+ 2b6:	cmp    QWORD PTR [rsp+0x18],r13
+ 2bb:	jne    207 <fib+0x207>
+ 2c1:	mov    r13,QWORD PTR [rsp]
+ 2c5:	mov    rbx,r12
+ 2c8:	mov    rax,rsi
+ 2cb:	mov    rdi,r10
+ 2ce:	mov    rsi,QWORD PTR [rsp+0x28]
+ 2d3:	mov    r10,QWORD PTR [rsp+0x30]
+ 2d8:	mov    r12,QWORD PTR [rsp+0x38]
+ 2dd:	add    rdx,r13
+ 2e0:	sub    rbx,0x2
+ 2e4:	add    r9,rdx
+ 2e7:	sub    rax,0x2
+ 2eb:	sub    rcx,0x2
+ 2ef:	sub    QWORD PTR [rsp+0x10],0x2
+ 2f5:	cmp    rbx,0x1
+ 2f9:	jne    19f <fib+0x19f>
+ 2ff:	mov    rax,r9
+ 302:	mov    rcx,r8
+ 305:	add    rax,0x1
+ 309:	add    rbp,rax
+ 30c:	cmp    r8,0x1
+ 310:	jne    15b <fib+0x15b>
+ 316:	mov    r13,QWORD PTR [rsp+0x8]
+ 31b:	mov    rcx,r10
+ 31e:	mov    rdx,rdi
+ 321:	add    rbp,0x1
+ 325:	add    r14,rbp
+ 328:	cmp    r13,0x1
+ 32c:	jne    128 <fib+0x128>
+ 332:	mov    rbp,rsi
+ 335:	mov    rsi,QWORD PTR [rsp+0x68]
+ 33a:	mov    r13,r12
+ 33d:	mov    rdi,r11
+ 340:	mov    rbx,rdx
+ 343:	mov    r12,rcx
+ 346:	add    r14,0x1
+ 34a:	mov    r8,rsi
+ 34d:	add    r12,r14
+ 350:	cmp    rsi,0x1
+ 354:	jne    eb <fib+0xeb>
+ 35a:	mov    r15,r13
+ 35d:	mov    r14,QWORD PTR [rsp+0x58]
+ 362:	mov    r13,rbx
+ 365:	mov    rbx,rbp
+ 368:	mov    rbp,QWORD PTR [rsp+0x60]
+ 36d:	mov    rcx,rdi
+ 370:	add    r12,0x1
+ 374:	add    r14,r12
+ 377:	cmp    r13,0x1
+ 37b:	jne    aa <fib+0xaa>
+ 381:	mov    rdi,r15
+ 384:	add    r14,0x1
+ 388:	mov    r15,rbx
+ 38b:	mov    rax,rcx
+ 38e:	mov    rbx,rdi
+ 391:	add    r15,r14
+ 394:	cmp    rax,0x1
+ 398:	jne    6d <fib+0x6d>
+ 39e:	mov    r13,rbp
+ 3a1:	mov    rbp,rbx
+ 3a4:	mov    rbx,QWORD PTR [rsp+0x50]
+ 3a9:	add    r15,0x1
+ 3ad:	add    rbx,r15
+ 3b0:	cmp    rbp,0x1
+ 3b4:	jne    4c9 <fib+0x4c9>
+ 3ba:	lea    r15,[rbx+0x1]
+ 3be:	jmp    499 <fib+0x499>
+ 3c3:	mov    r13,QWORD PTR [rsp+0x8]
+ 3c8:	add    rbp,rax
+ 3cb:	mov    rcx,r10
+ 3ce:	mov    rdx,rdi
+ 3d1:	add    r14,rbp
+ 3d4:	cmp    r13,0x1
+ 3d8:	je     332 <fib+0x332>
+ 3de:	lea    r8,[r13-0x1]
+ 3e2:	cmp    r15,r13
+ 3e5:	jne    135 <fib+0x135>
+ 3eb:	mov    rbp,rsi
+ 3ee:	mov    r13,r12
+ 3f1:	mov    rsi,QWORD PTR [rsp+0x68]
+ 3f6:	mov    rdi,r11
+ 3f9:	mov    rbx,rdx
+ 3fc:	mov    r12,rcx
+ 3ff:	add    r14,r8
+ 402:	jmp    34a <fib+0x34a>
+ 407:	lea    rax,[rbx+r9*1-0x1]
+ 40c:	mov    rcx,r8
+ 40f:	add    rbp,rax
+ 412:	cmp    r8,0x1
+ 416:	jne    15b <fib+0x15b>
+ 41c:	mov    r13,QWORD PTR [rsp+0x8]
+ 421:	mov    rcx,r10
+ 424:	mov    rdx,rdi
+ 427:	add    rbp,0x1
+ 42b:	jmp    325 <fib+0x325>
+ 430:	mov    r15,r13
+ 433:	mov    r14,QWORD PTR [rsp+0x58]
+ 438:	mov    r13,rbx
+ 43b:	mov    rcx,rdi
+ 43e:	mov    rbx,rbp
+ 441:	add    r12,rsi
+ 444:	mov    rbp,QWORD PTR [rsp+0x60]
+ 449:	jmp    374 <fib+0x374>
+ 44e:	mov    rdx,QWORD PTR [rsp]
+ 452:	mov    rbx,r12
+ 455:	mov    rax,rsi
+ 458:	mov    rdi,r10
+ 45b:	mov    rsi,QWORD PTR [rsp+0x28]
+ 460:	mov    r10,QWORD PTR [rsp+0x30]
+ 465:	mov    r12,QWORD PTR [rsp+0x38]
+ 46a:	lea    rdx,[rdx+r13*1+0x1]
+ 46f:	jmp    2e0 <fib+0x2e0>
+ 474:	mov    rdi,r15
+ 477:	add    r14,rdx
+ 47a:	mov    r15,rbx
+ 47d:	mov    rax,rcx
+ 480:	mov    rbx,rdi
+ 483:	add    r15,r14
+ 486:	cmp    rax,0x1
+ 48a:	jne    6d <fib+0x6d>
+ 490:	jmp    39e <fib+0x39e>
+ 495:	lea    r15,[rax+rbx*1]
+ 499:	add    rsp,0xc8
+ 4a0:	mov    rax,r15
+ 4a3:	pop    rbx
+ 4a4:	pop    rbp
+ 4a5:	pop    r12
+ 4a7:	pop    r13
+ 4a9:	pop    r14
+ 4ab:	pop    r15
+ 4ad:	ret
+ 4ae:	mov    r13,rbp
+ 4b1:	mov    rbp,rbx
+ 4b4:	mov    rbx,QWORD PTR [rsp+0x50]
+ 4b9:	add    r15,rdx
+ 4bc:	add    rbx,r15
+ 4bf:	cmp    rbp,0x1
+ 4c3:	je     3ba <fib+0x3ba>
+ 4c9:	lea    rax,[rbp-0x1]
+ 4cd:	jmp    37 <fib+0x37>

@@ -1,0 +1,13 @@
+out/rv64g_Os/vec_add.o  :
+section             size   addr
+.text                  0      0
+.data                  0      0
+.bss                   0      0
+.text.vec_add         56      0
+.comment              46      0
+.note.GNU-stack        0      0
+.eh_frame             40      0
+.riscv.attributes     78      0
+Total                220
+
+

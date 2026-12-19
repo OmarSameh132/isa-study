@@ -1,0 +1,68 @@
+
+out/rv64gc_O0/switch_case.o:     file format elf64-littleriscv
+
+
+Disassembly of section .text.switch_case:
+
+0000000000000000 <switch_case>:
+   0:	c.addi	sp,-32
+   2:	c.sdsp	s0,24(sp)
+   4:	c.addi4spn	s0,sp,32
+   6:	c.mv	a5,a0
+   8:	sw	a5,-20(s0)
+   c:	lw	a5,-20(s0)
+  10:	addiw	a4,a5,0
+  14:	c.li	a5,8
+  16:	bltu	a5,a4,5c <.L2>
+  1a:	lwu	a5,-20(s0)
+  1e:	slli	a4,a5,0x2
+  22:	lui	a5,0x0
+  26:	addi	a5,a5,0 # 0 <switch_case>
+  2a:	c.add	a5,a4
+  2c:	c.lw	a5,0(a5)
+  2e:	c.jr	a5
+
+0000000000000030 <.L12>:
+  30:	c.li	a5,11
+  32:	c.j	5e <.L13>
+
+0000000000000034 <.L11>:
+  34:	c.li	a5,23
+  36:	c.j	5e <.L13>
+
+0000000000000038 <.L10>:
+  38:	c.li	a5,5
+  3a:	c.j	5e <.L13>
+
+000000000000003c <.L9>:
+  3c:	addi	a5,zero,98
+  40:	c.j	5e <.L13>
+
+0000000000000042 <.L8>:
+  42:	addi	a5,zero,42
+  46:	c.j	5e <.L13>
+
+0000000000000048 <.L7>:
+  48:	c.li	a5,7
+  4a:	c.j	5e <.L13>
+
+000000000000004c <.L6>:
+  4c:	addi	a5,zero,61
+  50:	c.j	5e <.L13>
+
+0000000000000052 <.L5>:
+  52:	c.li	a5,3
+  54:	c.j	5e <.L13>
+
+0000000000000056 <.L3>:
+  56:	addi	a5,zero,77
+  5a:	c.j	5e <.L13>
+
+000000000000005c <.L2>:
+  5c:	c.li	a5,-1
+
+000000000000005e <.L13>:
+  5e:	c.mv	a0,a5
+  60:	c.ldsp	s0,24(sp)
+  62:	c.addi16sp	sp,32
+  64:	c.jr	ra

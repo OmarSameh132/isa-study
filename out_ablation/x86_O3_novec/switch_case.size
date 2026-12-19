@@ -1,0 +1,12 @@
+out_ablation/x86_O3_novec/switch_case.o  :
+section             size   addr
+.text                  0      0
+.data                  0      0
+.bss                   0      0
+.text.switch_case     20      0
+.rodata               36      0
+.comment              46      0
+.note.GNU-stack        0      0
+Total                102
+
+

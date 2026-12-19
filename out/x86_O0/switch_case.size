@@ -1,0 +1,12 @@
+out/x86_O0/switch_case.o  :
+section             size   addr
+.text                  0      0
+.data                  0      0
+.bss                   0      0
+.text.switch_case     96      0
+.rodata               72      0
+.comment              46      0
+.note.GNU-stack        0      0
+Total                214
+
+

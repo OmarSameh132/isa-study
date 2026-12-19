@@ -1,0 +1,27 @@
+
+out/x86_O0/array_sum.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.array_sum:
+
+0000000000000000 <array_sum>:
+   0:	push   rbp
+   1:	mov    rbp,rsp
+   4:	mov    QWORD PTR [rbp-0x18],rdi
+   8:	mov    QWORD PTR [rbp-0x20],rsi
+   c:	mov    QWORD PTR [rbp-0x8],0x0
+  14:	mov    QWORD PTR [rbp-0x10],0x0
+  1c:	jmp    3d <array_sum+0x3d>
+  1e:	mov    rax,QWORD PTR [rbp-0x10]
+  22:	lea    rdx,[rax*8+0x0]
+  2a:	mov    rax,QWORD PTR [rbp-0x18]
+  2e:	add    rax,rdx
+  31:	mov    rax,QWORD PTR [rax]
+  34:	add    QWORD PTR [rbp-0x8],rax
+  38:	add    QWORD PTR [rbp-0x10],0x1
+  3d:	mov    rax,QWORD PTR [rbp-0x10]
+  41:	cmp    rax,QWORD PTR [rbp-0x20]
+  45:	jl     1e <array_sum+0x1e>
+  47:	mov    rax,QWORD PTR [rbp-0x8]
+  4b:	pop    rbp
+  4c:	ret

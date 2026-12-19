@@ -1,0 +1,27 @@
+
+out_ablation/x86_O3_base/bubble_sort.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.bubble_sort:
+
+0000000000000000 <bubble_sort>:
+   0:	lea    rax,[rsi-0x1]
+   4:	test   rax,rax
+   7:	jle    40 <bubble_sort+0x40>
+   9:	lea    rsi,[rdi+rax*4]
+   d:	mov    rax,rdi
+  10:	movq   xmm0,QWORD PTR [rax]
+  14:	pshufd xmm1,xmm0,0xe5
+  19:	movd   edx,xmm0
+  1d:	movd   ecx,xmm1
+  21:	cmp    ecx,edx
+  23:	jge    2e <bubble_sort+0x2e>
+  25:	pshufd xmm0,xmm0,0xe1
+  2a:	movq   QWORD PTR [rax],xmm0
+  2e:	add    rax,0x4
+  32:	cmp    rax,rsi
+  35:	jne    10 <bubble_sort+0x10>
+  37:	sub    rsi,0x4
+  3b:	cmp    rsi,rdi
+  3e:	jne    d <bubble_sort+0xd>
+  40:	ret

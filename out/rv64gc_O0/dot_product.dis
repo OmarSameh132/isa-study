@@ -1,0 +1,46 @@
+
+out/rv64gc_O0/dot_product.o:     file format elf64-littleriscv
+
+
+Disassembly of section .text.dot_product:
+
+0000000000000000 <dot_product>:
+   0:	c.addi16sp	sp,-64
+   2:	c.sdsp	s0,56(sp)
+   4:	c.addi4spn	s0,sp,64
+   6:	sd	a0,-40(s0)
+   a:	sd	a1,-48(s0)
+   e:	sd	a2,-56(s0)
+  12:	sd	zero,-24(s0)
+  16:	sd	zero,-32(s0)
+  1a:	c.j	52 <.L2>
+
+000000000000001c <.L3>:
+  1c:	ld	a5,-32(s0)
+  20:	c.slli	a5,0x2
+  22:	ld	a4,-40(s0)
+  26:	c.add	a5,a4
+  28:	c.lw	a5,0(a5)
+  2a:	c.mv	a3,a5
+  2c:	ld	a5,-32(s0)
+  30:	c.slli	a5,0x2
+  32:	ld	a4,-48(s0)
+  36:	c.add	a5,a4
+  38:	c.lw	a5,0(a5)
+  3a:	mul	a5,a3,a5
+  3e:	ld	a4,-24(s0)
+  42:	c.add	a5,a4
+  44:	sd	a5,-24(s0)
+  48:	ld	a5,-32(s0)
+  4c:	c.addi	a5,1
+  4e:	sd	a5,-32(s0)
+
+0000000000000052 <.L2>:
+  52:	ld	a4,-32(s0)
+  56:	ld	a5,-56(s0)
+  5a:	blt	a4,a5,1c <.L3>
+  5e:	ld	a5,-24(s0)
+  62:	c.mv	a0,a5
+  64:	c.ldsp	s0,56(sp)
+  66:	c.addi16sp	sp,64
+  68:	c.jr	ra

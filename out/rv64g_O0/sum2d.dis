@@ -1,0 +1,56 @@
+
+out/rv64g_O0/sum2d.o:     file format elf64-littleriscv
+
+
+Disassembly of section .text.sum2d:
+
+0000000000000000 <sum2d>:
+   0:	addi	sp,sp,-80
+   4:	sd	s0,72(sp)
+   8:	addi	s0,sp,80
+   c:	sd	a0,-56(s0)
+  10:	sd	a1,-64(s0)
+  14:	sd	a2,-72(s0)
+  18:	sd	zero,-24(s0)
+  1c:	sd	zero,-32(s0)
+  20:	jal	zero,84 <.L2>
+
+0000000000000024 <.L5>:
+  24:	sd	zero,-40(s0)
+  28:	jal	zero,6c <.L3>
+
+000000000000002c <.L4>:
+  2c:	ld	a4,-32(s0)
+  30:	ld	a5,-72(s0)
+  34:	mul	a4,a4,a5
+  38:	ld	a5,-40(s0)
+  3c:	add	a5,a4,a5
+  40:	slli	a5,a5,0x2
+  44:	ld	a4,-56(s0)
+  48:	add	a5,a4,a5
+  4c:	lw	a5,0(a5)
+  50:	addi	a4,a5,0
+  54:	ld	a5,-24(s0)
+  58:	add	a5,a5,a4
+  5c:	sd	a5,-24(s0)
+  60:	ld	a5,-40(s0)
+  64:	addi	a5,a5,1
+  68:	sd	a5,-40(s0)
+
+000000000000006c <.L3>:
+  6c:	ld	a4,-40(s0)
+  70:	ld	a5,-72(s0)
+  74:	blt	a4,a5,2c <.L4>
+  78:	ld	a5,-32(s0)
+  7c:	addi	a5,a5,1
+  80:	sd	a5,-32(s0)
+
+0000000000000084 <.L2>:
+  84:	ld	a4,-32(s0)
+  88:	ld	a5,-64(s0)
+  8c:	blt	a4,a5,24 <.L5>
+  90:	ld	a5,-24(s0)
+  94:	addi	a0,a5,0
+  98:	ld	s0,72(sp)
+  9c:	addi	sp,sp,80
+  a0:	jalr	zero,0(ra)

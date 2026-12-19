@@ -1,0 +1,21 @@
+
+out/rv64g_O1/bitcount.o:     file format elf64-littleriscv
+
+
+Disassembly of section .text.bitcount:
+
+0000000000000000 <bitcount>:
+   0:	addi	a5,a0,0
+   4:	beq	a0,zero,20 <.L4>
+   8:	addi	a0,zero,0
+
+000000000000000c <.L3>:
+   c:	andi	a4,a5,1
+  10:	addw	a0,a4,a0
+  14:	srli	a5,a5,0x1
+  18:	bne	a5,zero,c <.L3>
+  1c:	jalr	zero,0(ra)
+
+0000000000000020 <.L4>:
+  20:	addi	a0,zero,0
+  24:	jalr	zero,0(ra)

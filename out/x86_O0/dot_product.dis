@@ -1,0 +1,36 @@
+
+out/x86_O0/dot_product.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.dot_product:
+
+0000000000000000 <dot_product>:
+   0:	push   rbp
+   1:	mov    rbp,rsp
+   4:	mov    QWORD PTR [rbp-0x18],rdi
+   8:	mov    QWORD PTR [rbp-0x20],rsi
+   c:	mov    QWORD PTR [rbp-0x28],rdx
+  10:	mov    QWORD PTR [rbp-0x8],0x0
+  18:	mov    QWORD PTR [rbp-0x10],0x0
+  20:	jmp    5e <dot_product+0x5e>
+  22:	mov    rax,QWORD PTR [rbp-0x10]
+  26:	lea    rdx,[rax*4+0x0]
+  2e:	mov    rax,QWORD PTR [rbp-0x18]
+  32:	add    rax,rdx
+  35:	mov    eax,DWORD PTR [rax]
+  37:	movsxd rdx,eax
+  3a:	mov    rax,QWORD PTR [rbp-0x10]
+  3e:	lea    rcx,[rax*4+0x0]
+  46:	mov    rax,QWORD PTR [rbp-0x20]
+  4a:	add    rax,rcx
+  4d:	mov    eax,DWORD PTR [rax]
+  4f:	cdqe
+  51:	imul   rax,rdx
+  55:	add    QWORD PTR [rbp-0x8],rax
+  59:	add    QWORD PTR [rbp-0x10],0x1
+  5e:	mov    rax,QWORD PTR [rbp-0x10]
+  62:	cmp    rax,QWORD PTR [rbp-0x28]
+  66:	jl     22 <dot_product+0x22>
+  68:	mov    rax,QWORD PTR [rbp-0x8]
+  6c:	pop    rbp
+  6d:	ret

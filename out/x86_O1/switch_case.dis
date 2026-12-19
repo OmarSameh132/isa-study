@@ -1,0 +1,31 @@
+
+out/x86_O1/switch_case.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.switch_case:
+
+0000000000000000 <switch_case>:
+   0:	cmp    edi,0x8
+   3:	ja     3e <switch_case+0x3e>
+   5:	mov    edi,edi
+   7:	jmp    QWORD PTR [rdi*8+0x0]
+   e:	mov    eax,0xb
+  13:	ret
+  14:	mov    eax,0x5
+  19:	ret
+  1a:	mov    eax,0x62
+  1f:	ret
+  20:	mov    eax,0x2a
+  25:	ret
+  26:	mov    eax,0x7
+  2b:	ret
+  2c:	mov    eax,0x3d
+  31:	ret
+  32:	mov    eax,0x3
+  37:	ret
+  38:	mov    eax,0x4d
+  3d:	ret
+  3e:	mov    eax,0xffffffff
+  43:	ret
+  44:	mov    eax,0x17
+  49:	ret

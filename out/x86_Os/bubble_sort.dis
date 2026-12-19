@@ -1,0 +1,26 @@
+
+out/x86_Os/bubble_sort.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.bubble_sort:
+
+0000000000000000 <bubble_sort>:
+   0:	xor    edx,edx
+   2:	dec    rsi
+   5:	cmp    rsi,rdx
+   8:	jle    34 <bubble_sort+0x34>
+   a:	mov    r9,rsi
+   d:	xor    eax,eax
+   f:	sub    r9,rdx
+  12:	mov    ecx,DWORD PTR [rdi+rax*4]
+  15:	mov    r8d,DWORD PTR [rdi+rax*4+0x4]
+  1a:	cmp    ecx,r8d
+  1d:	jle    27 <bubble_sort+0x27>
+  1f:	mov    DWORD PTR [rdi+rax*4],r8d
+  23:	mov    DWORD PTR [rdi+rax*4+0x4],ecx
+  27:	inc    rax
+  2a:	cmp    rax,r9
+  2d:	jne    12 <bubble_sort+0x12>
+  2f:	inc    rdx
+  32:	jmp    5 <bubble_sort+0x5>
+  34:	ret

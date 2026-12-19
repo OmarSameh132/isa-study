@@ -1,0 +1,13 @@
+out/rv64g_Os/bitcount.o  :
+section             size   addr
+.text                  0      0
+.data                  0      0
+.bss                   0      0
+.text.bitcount        32      0
+.comment              46      0
+.note.GNU-stack        0      0
+.eh_frame             40      0
+.riscv.attributes     78      0
+Total                196
+
+

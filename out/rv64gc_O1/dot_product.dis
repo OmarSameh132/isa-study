@@ -1,0 +1,26 @@
+
+out/rv64gc_O1/dot_product.o:     file format elf64-littleriscv
+
+
+Disassembly of section .text.dot_product:
+
+0000000000000000 <dot_product>:
+   0:	bge	zero,a2,20 <.L4>
+   4:	c.mv	a5,a0
+   6:	c.slli	a2,0x2
+   8:	c.add	a2,a0
+   a:	c.li	a0,0
+
+000000000000000c <.L3>:
+   c:	c.lw	a4,0(a5)
+   e:	c.lw	a3,0(a1)
+  10:	mul	a4,a4,a3
+  14:	c.add	a0,a4
+  16:	c.addi	a5,4
+  18:	c.addi	a1,4
+  1a:	bne	a5,a2,c <.L3>
+  1e:	c.jr	ra
+
+0000000000000020 <.L4>:
+  20:	c.li	a0,0
+  22:	c.jr	ra
