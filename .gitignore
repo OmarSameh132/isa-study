@@ -3,3 +3,5 @@
 *.out
 *.bbl
 *.blg
+val/*
+!val/*.txt
