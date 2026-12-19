@@ -64,8 +64,7 @@ exactly (24 of 24 kernel/level pairs at `-O2` and `-O3`).
 | `test_main.c`, `validate.sh` | Functional validation: all kernels run with fixed inputs at every level; all 15 outputs must be identical |
 | `val/` | The 15 saved validation outputs (`<target>_<level>.txt`); the executables are not kept (`validate.sh` rebuilds them) |
 | `paper.tex` | The paper (IEEEtran, double column) |
-| `A_Static_Comparison_of_GCC_Generated_RV64_and_x86_64_Code_Across_Optimization_Levels.pdf` | The final paper as a PDF (IEEE format, 6 pages) |
-| `A_Static_Comparison_of_GCC_Generated_RV64_and_x86_64_Code_Across_Optimization_Levels.pdf` | The final paper as a PDF (IEEE format, 6 pages) |
+| `paper.pdf` | The final paper as a PDF (IEEE format, 6 pages): "A Static Comparison of GCC-Generated RV64 and x86-64 Code Across Optimization Levels" |
 
 ## Where each paper table and figure comes from
 
