@@ -1,4 +1,5 @@
 import os, re, csv, glob
+from paths import OUT, res
 
 INSN = re.compile(r'^\s*[0-9a-f]+:\s+(\S+)\s*(.*)$')
 PREFIX = {'rep', 'repz', 'repnz', 'lock', 'notrack', 'bnd', 'cs', 'ds', 'data16'}
@@ -90,7 +91,7 @@ def read_size(path):
     return text, rodata
 
 rows = []
-for d in sorted(glob.glob('out/*_O*')):
+for d in sorted(glob.glob(OUT + '/*_O*')):
     cfg, opt = os.path.basename(d).split('_')
     for dis in sorted(glob.glob(d + '/*.dis')):
         bench = os.path.basename(dis)[:-4]
@@ -121,8 +122,8 @@ for d in sorted(glob.glob('out/*_O*')):
 
 fields = ['config','opt','bench','instr_count','text_bytes','rodata_bytes','bytes_per_instr',
           'compressed_count'] + CATS
-with open('results.csv', 'w', newline='') as f:
+with open(res('results.csv'), 'w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=fields)
     w.writeheader()
     w.writerows(rows)
-print(len(rows), 'rows written')
+print(len(rows), 'rows written to', res('results.csv'))

@@ -1,7 +1,20 @@
+# LaTeX build files
 *.aux
 *.log
 *.out
 *.bbl
 *.blg
-val/*
-!val/*.txt
+*.synctex.gz
+
+# Validation executables (rebuilt by scripts/validate.sh); the outputs in validation/outputs/ are kept
+validation/build/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
