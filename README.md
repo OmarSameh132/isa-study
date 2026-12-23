@@ -129,6 +129,7 @@ An AI assistant (Claude, by Anthropic) was used during this project for the foll
 - Writing the helper scripts `make_figures.py`, `build_summary_extra.py`, `ablation_x86_novec.sh/.py` and `reproduce.sh`.
 - Drafting the first versions of this README and of the responsibilities file. The team then reviewed and edited both files and is responsible for their content.
 - Reorganizing the repository into folders and updating the script paths; the regenerated results were checked to be identical to the originals.
+- Adding explanatory comments to `scripts/parse.py`, `scripts/run_all.sh`, `validation/test_main.c` and the kernel headers in `bench/`. Comments do not change the compiled code: the x86-64 disassembly of all 60 kernel/level pairs and every regenerated result were checked to be identical.
 
 All measurements come from the compiler output and the scripts in this repository; `results/verification.txt` and
 `results/summary.xlsx` are regenerated from `results/results.csv` and `data/compiler_output/`.
