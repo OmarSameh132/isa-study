@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Regenerate every figure of the paper and print the numbers quoted in the text.
 
-Run from the isa-study folder (the one that contains results.csv and out/):
+Run from anywhere (paths are resolved from the repository root):
 
-    python make_figures.py
+    python3 scripts/make_figures.py
 
-Needs : results.csv, out/<config>_<opt>/<bench>.dis and .size   (both come from run_all.sh)
-Writes: chart_totals.png, chart_totals_nofib.png, chart_bench_O2.png,
+Needs : results/results.csv, data/compiler_output/<config>_<opt>/<bench>.dis and .size (from run_all.sh)
+Writes: figures/chart_totals.png, chart_totals_nofib.png, chart_bench_O2.png,
         chart_ratio_vs_x86.png, chart_ratio_heatmap.png, chart_mix.png,
-        chart_enc_length.png, verification.txt
+        chart_enc_length.png, and results/verification.txt
 Pip   : pip install pandas numpy matplotlib
 
 The classification rules are NOT duplicated here: they are taken from parse.py, so the figures
@@ -25,12 +25,12 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-os.chdir(HERE)
+from paths import OUT, PARSE_PY, res
+from paths import fig as _fig
 
 # ----------------------------------------------------------------------------- shared setup
 # Re-use the exact classifier of parse.py (everything before read_size()).
-exec(open("parse.py").read().split("def read_size")[0])  # INSN, parse_line, classify_x86/rv, CATS
+exec(open(PARSE_PY).read().split("def read_size")[0])  # INSN, parse_line, classify_x86/rv, CATS
 
 OPTS = ["O0", "O1", "O2", "O3", "Os"]
 OPT_LBL = ["-O0", "-O1", "-O2", "-O3", "-Os"]
@@ -46,7 +46,7 @@ plt.rcParams.update({
     "axes.grid": True, "grid.alpha": 0.3, "savefig.dpi": 300, "savefig.bbox": "tight",
 })
 
-df = pd.read_csv("results.csv")
+df = pd.read_csv(res("results.csv"))
 geo = lambda s: float(np.exp(np.log(s).mean()))
 report = []                                   # lines for verification.txt
 
@@ -76,7 +76,7 @@ def totals_figure(frame, fname, tag):
     h, l = ax[0].get_legend_handles_labels()          # one shared legend above both panels
     fig.legend(h, l, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.0))
     fig.tight_layout(rect=(0, 0, 1, 0.90))
-    fig.savefig(fname)
+    fig.savefig(_fig(fname))
     plt.close(fig)
 
 
@@ -102,7 +102,7 @@ ax.set_ylabel("Instructions (static) at -O2")
 ax.set_xlabel("Kernel")
 ax.legend(frameon=False, ncol=3, loc="upper left")
 fig.tight_layout()
-fig.savefig("chart_bench_O2.png")
+fig.savefig(_fig("chart_bench_O2.png"))
 plt.close(fig)
 
 # ----------------------------------------------------------------------------- Fig. 4 / 5 (ratios)
@@ -126,7 +126,7 @@ ax.set_ylabel("RISC-V / x86-64 (geo. mean)")
 ax.set_xlabel("GCC optimization level")
 ax.legend(frameon=False, loc="upper center", ncol=1)
 fig.tight_layout()
-fig.savefig("chart_ratio_vs_x86.png")
+fig.savefig(_fig("chart_ratio_vs_x86.png"))
 plt.close(fig)
 
 benches = sorted(df.bench.unique())
@@ -150,7 +150,7 @@ cb.set_ticklabels(["0.5x", "1x", "2x"])
 cb.ax.tick_params(labelsize=6.5)
 ax.set_xlabel("GCC optimization level")
 fig.tight_layout()
-fig.savefig("chart_ratio_heatmap.png")
+fig.savefig(_fig("chart_ratio_heatmap.png"))
 plt.close(fig)
 
 # ----------------------------------------------------------------------------- Fig. 6 (instruction mix)
@@ -185,7 +185,7 @@ ax.set_xlim(-0.7, 16.7)
 ax.grid(axis="x", visible=False)
 ax.legend(bbox_to_anchor=(1.01, 1), loc="upper left", frameon=False, title="Category")
 fig.tight_layout()
-fig.savefig("chart_mix.png")
+fig.savefig(_fig("chart_mix.png"))
 plt.close(fig)
 
 # ----------------------------------------------------------------------------- exact instruction lengths
@@ -206,7 +206,7 @@ nop_bytes = {c: {o: 0 for o in OPTS} for c in CFGS}
 counted_bytes = {c: {o: 0 for o in OPTS} for c in CFGS}
 compressed = {c: {o: 0 for o in OPTS} for c in CFGS}
 n_instr = {c: {o: 0 for o in OPTS} for c in CFGS}
-for d in sorted(glob.glob("out/*_O*")):
+for d in sorted(glob.glob(OUT + "/*_O*")):
     cfg, opt = os.path.basename(d).split("_")
     for dis in sorted(glob.glob(d + "/*.dis")):
         sz = section_sizes(dis[:-4] + ".size")
@@ -250,7 +250,7 @@ ax.set_xlabel("Instruction length (bytes)")
 ax.set_ylabel("% of static instructions")
 ax.legend(frameon=False)
 fig.tight_layout()
-fig.savefig("chart_enc_length.png")
+fig.savefig(_fig("chart_enc_length.png"))
 plt.close(fig)
 
 # ----------------------------------------------------------------------------- numbers quoted in the paper
@@ -308,4 +308,4 @@ for c in ("x86", "rv64g"):
 
 say("\nFigures written: chart_totals, chart_totals_nofib, chart_bench_O2, chart_ratio_vs_x86, "
     "chart_ratio_heatmap, chart_mix, chart_enc_length (.png)")
-open("verification.txt", "w").write("\n".join(report) + "\n")
+open(res("verification.txt"), "w").write("\n".join(report) + "\n")

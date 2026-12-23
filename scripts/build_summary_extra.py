@@ -19,13 +19,13 @@ import numpy as np
 import openpyxl
 import pandas as pd
 
-os.chdir(os.path.dirname(os.path.abspath(__file__)))
-exec(open("parse.py").read().split("rows = []")[0])      # parse_line, classify_x86/rv, CATS, read_size
+from paths import OUT, PARSE_PY, res
+exec(open(PARSE_PY).read().split("rows = []")[0])      # parse_line, classify_x86/rv, CATS, read_size
 
 OPTS = ["O0", "O1", "O2", "O3", "Os"]
 CFGS = ["x86", "rv64g", "rv64gc"]
-df = pd.read_csv("results.csv")
-wb = openpyxl.load_workbook("summary.xlsx")
+df = pd.read_csv(res("results.csv"))
+wb = openpyxl.load_workbook(res("summary.xlsx"))
 
 
 def new_sheet(name, header, rows):
@@ -47,7 +47,7 @@ for ws in wb:
             for c in row:
                 c.value = top
 # ---------------------------------------------------------------- 2. CSVs that already exist
-for name, path in (("extra_metrics", "extra_metrics.csv"), ("totals_nofib", "extra_totals_nofib.csv")):
+for name, path in (("extra_metrics", res("extra_metrics.csv")), ("totals_nofib", res("extra_totals_nofib.csv"))):
     with open(path) as f:
         rd = list(csv.reader(f))
     rows = [[float(x) if re.fullmatch(r"-?\d+\.\d+", x) else int(x) if re.fullmatch(r"-?\d+", x) else x
@@ -66,7 +66,7 @@ def section_sizes(path):
 
 hist = {c: {} for c in CFGS}
 stat = {(c, o): dict(counted=0, nop=0, n=0, comp=0) for c in CFGS for o in OPTS}
-for d in sorted(glob.glob("out/*_O*")):
+for d in sorted(glob.glob(OUT + "/*_O*")):
     cfg, opt = os.path.basename(d).split("_")
     for dis in sorted(glob.glob(d + "/*.dis")):
         sz = section_sizes(dis[:-4] + ".size")
@@ -127,7 +127,7 @@ new_sheet("shares_nofib", ["config", "opt", "instr_count_no_fib", "load+store+al
                            "cmp+jcc_share (compare+branch)/N", "branch_share"], rows)
 
 # ---------------------------------------------------------------- 5. ablation sheet (with formulas)
-ab = pd.read_csv("ablation_x86_novec.csv")
+ab = pd.read_csv(res("ablation_x86_novec.csv"))
 rv = df[df.config.isin(["rv64g", "rv64gc"])]
 ws_rows = []
 for o in ("O2", "O3"):
@@ -159,5 +159,5 @@ for k, (o, a, z) in enumerate((("O2", 2, 13), ("O3", 14, 25))):
 ws.cell(5, 13, "Source: ablation_x86_novec.csv (gcc 13.3.0, flags of run_all.sh plus -fno-tree-vectorize) and results.csv "
                "(RISC-V). 'novec' = vectorization disabled; ratios are RISC-V / x86-64, geometric mean over 12 kernels.")
 
-wb.save("summary.xlsx")
-print("summary.xlsx updated:", wb.sheetnames)
+wb.save(res("summary.xlsx"))
+print(res("summary.xlsx"), "updated:", wb.sheetnames)

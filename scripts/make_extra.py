@@ -1,19 +1,21 @@
 """Extra analysis and figures for the paper (does not modify parse.py, summarize.py or the original charts).
 
-Run from the isa-study folder:  python3 make_extra.py
-Reads  : results.csv, out/<config>_<opt>/<bench>.dis
-Writes : extra_metrics.csv  (per config/opt feature counts, all benchmarks)
-         extra_totals_nofib.csv
-         chart_totals_nofib.png, chart_ratio_vs_x86.png, chart_ratio_heatmap.png, chart_enc_length.png
+Run from anywhere:  python3 scripts/make_extra.py
+Reads  : results/results.csv, data/compiler_output/<config>_<opt>/<bench>.dis
+Writes : results/extra_metrics.csv  (per config/opt feature counts, all benchmarks)
+         results/extra_totals_nofib.csv, results/extra_ratios_geomean.csv
+         figures/chart_totals_nofib.png, chart_ratio_vs_x86.png, chart_ratio_heatmap.png, chart_enc_length.png
 """
 import glob, os, re
+from paths import OUT, PARSE_PY, res
+from paths import fig as _fig
 import numpy as np, pandas as pd
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 # Re-use exactly the classification rules of parse.py (everything before read_size()).
-_src = open('parse.py').read().split('def read_size')[0]
+_src = open(PARSE_PY).read().split('def read_size')[0]
 exec(_src)   # defines INSN, parse_line, classify_x86, classify_rv, ...
 
 OPTS = ['O0', 'O1', 'O2', 'O3', 'Os']
@@ -24,13 +26,13 @@ plt.rcParams.update({'font.size': 8, 'axes.titlesize': 8, 'axes.labelsize': 8,
                      'axes.spines.top': False, 'axes.spines.right': False,
                      'axes.grid': True, 'grid.alpha': 0.3, 'savefig.dpi': 300})
 
-df = pd.read_csv('results.csv')
+df = pd.read_csv(res('results.csv'))
 geo = lambda s: float(np.exp(np.log(s).mean()))
 
 # ---------------------------------------------------------------- 1. totals without fib
 nf = df[df.bench != 'fib']
 tot_nf = nf.groupby(['config', 'opt'])[['instr_count', 'text_bytes']].sum().reset_index()
-tot_nf.to_csv('extra_totals_nofib.csv', index=False)
+tot_nf.to_csv(res('extra_totals_nofib.csv'), index=False)
 
 fig, ax = plt.subplots(1, 2, figsize=(7.0, 2.3))
 for a, m, yl in zip(ax, ['instr_count', 'text_bytes'], ['Instructions (static)', '.text size (bytes)']):
@@ -41,7 +43,7 @@ for a, m, yl in zip(ax, ['instr_count', 'text_bytes'], ['Instructions (static)',
 ax[0].legend(loc='upper right', frameon=False)
 ax[0].set_title('(a) Instruction count, 11 kernels (no fib)')
 ax[1].set_title('(b) Code size, 11 kernels (no fib)')
-plt.tight_layout(); plt.savefig('chart_totals_nofib.png'); plt.close()
+plt.tight_layout(); plt.savefig(_fig('chart_totals_nofib.png')); plt.close()
 
 # ---------------------------------------------------------------- 2. geomean ratio vs x86
 p_cnt = df.pivot_table(index=['bench', 'opt'], columns='config', values='instr_count')
@@ -59,8 +61,8 @@ ax.set_xticks(x); ax.set_xticklabels(OPTS)
 ax.set_ylabel('RISC-V / x86-64 (geo. mean)'); ax.set_xlabel('GCC optimization level')
 ax.legend(frameon=False, loc='upper right', ncol=1)
 ax.set_ylim(0, 2.1)
-plt.tight_layout(); plt.savefig('chart_ratio_vs_x86.png'); plt.close()
-pd.DataFrame({'count_ratio': r_cnt, 'size_ratio_rv64g': r_sz_g, 'size_ratio_rv64gc': r_sz_gc}).to_csv('extra_ratios_geomean.csv')
+plt.tight_layout(); plt.savefig(_fig('chart_ratio_vs_x86.png')); plt.close()
+pd.DataFrame({'count_ratio': r_cnt, 'size_ratio_rv64g': r_sz_g, 'size_ratio_rv64gc': r_sz_gc}).to_csv(res('extra_ratios_geomean.csv'))
 
 # ---------------------------------------------------------------- 3. heat map of count ratio
 benches = sorted(df.bench.unique())
@@ -77,14 +79,14 @@ for i in range(len(benches)):
 cb = plt.colorbar(im, ax=ax, fraction=0.05, pad=0.02)
 cb.set_ticks([-1, 0, 1]); cb.set_ticklabels(['0.5x', '1x', '2x']); cb.ax.tick_params(labelsize=6.5)
 ax.set_xlabel('GCC optimization level')
-plt.tight_layout(); plt.savefig('chart_ratio_heatmap.png'); plt.close()
+plt.tight_layout(); plt.savefig(_fig('chart_ratio_heatmap.png')); plt.close()
 
 # ---------------------------------------------------------------- 4. feature counts + instruction lengths
 rows = []
 len_hist = {c: {} for c in CFGS}
 RV_STACK = re.compile(r'\((sp|s0)\)')
 X86_STACK = re.compile(r'\[(rsp|rbp)')
-for d in sorted(glob.glob('out/*_O*')):
+for d in sorted(glob.glob(OUT + '/*_O*')):
     cfg, opt = os.path.basename(d).split('_')
     f = dict(config=cfg, opt=opt, stack_mem=0, other_mem=0, lea=0, scaled_idx=0, slli=0, auipc=0, lui=0,
              divrem=0, movabs=0, call=0, push_pop=0, cmp_jcc_pairs=0)
@@ -133,7 +135,7 @@ for d in sorted(glob.glob('out/*_O*')):
 ex = pd.DataFrame(rows).groupby(['config', 'opt'], sort=False).sum().reset_index()
 ex['stack_mem_share'] = (ex.stack_mem + (ex.push_pop if 'push_pop' in ex else 0)) / \
                         (ex.stack_mem + ex.other_mem + ex.push_pop)
-ex.to_csv('extra_metrics.csv', index=False)
+ex.to_csv(res('extra_metrics.csv'), index=False)
 print(ex.to_string())
 
 # instruction-length histogram
@@ -149,7 +151,7 @@ ax.bar(x + w, pct('rv64gc'), w, color=COL['rv64gc'], label='rv64gc')
 ax.set_xticks(x); ax.set_xticklabels(Ls)
 ax.set_xlabel('Instruction length (bytes)'); ax.set_ylabel('% of static instructions')
 ax.legend(frameon=False)
-plt.tight_layout(); plt.savefig('chart_enc_length.png'); plt.close()
+plt.tight_layout(); plt.savefig(_fig('chart_enc_length.png')); plt.close()
 for c in CFGS:
     h = len_hist[c]; n = sum(h.values())
     print(c, '(approximate length histogram, last instruction of each function skipped; exact values: make_figures.py -> verification.txt)')

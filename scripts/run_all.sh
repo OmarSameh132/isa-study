@@ -1,11 +1,12 @@
 #!/bin/bash
 set -e
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."              # run from the repository root
+OUT=data/compiler_output
 COMMON="-std=gnu11 -fno-asynchronous-unwind-tables -fno-stack-protector -fno-stack-clash-protection -fno-pic -fno-pie -ffunction-sections -falign-functions=1 -falign-loops=1 -falign-jumps=1 -falign-labels=1 -U_FORTIFY_SOURCE"
-rm -rf out; mkdir -p out
+rm -rf $OUT; mkdir -p $OUT
 for cfg in x86 rv64g rv64gc; do
   for O in O0 O1 O2 O3 Os; do
-    d=out/${cfg}_${O}
+    d=$OUT/${cfg}_${O}
     mkdir -p $d
     for f in bench/*.c; do
       b=$(basename $f .c)
@@ -21,5 +22,5 @@ for cfg in x86 rv64g rv64gc; do
     done
   done
 done
-python3 parse.py
-echo "Done. Open results.csv"
+python3 scripts/parse.py
+echo "Done. Open results/results.csv"

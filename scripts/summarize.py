@@ -1,4 +1,5 @@
 import pandas as pd, numpy as np
+from paths import res, fig
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -7,7 +8,7 @@ OPTS = ['O0', 'O1', 'O2', 'O3', 'Os']
 CFGS = ['x86', 'rv64g', 'rv64gc']
 CATS = ['alu','load','store','alu_mem','compare','branch','jump','move_imm','stack','vector','other']
 
-df = pd.read_csv('results.csv')
+df = pd.read_csv(res('results.csv'))
 df['opt'] = pd.Categorical(df['opt'], OPTS, ordered=True)
 df['config'] = pd.Categorical(df['config'], CFGS, ordered=True)
 
@@ -39,7 +40,7 @@ size_ratio = vs_x86('text_bytes')
 # 4. Instruction mix as a percentage
 mix = totals[CATS].div(totals['instr_count'], axis=0) * 100
 
-with pd.ExcelWriter('summary.xlsx') as w:
+with pd.ExcelWriter(res('summary.xlsx')) as w:
     totals.to_excel(w, sheet_name='totals')
     pivot('instr_count').to_excel(w, sheet_name='instr_count_by_bench')
     pivot('text_bytes').to_excel(w, sheet_name='text_bytes_by_bench')
@@ -59,7 +60,7 @@ for metric, title, fname in [('instr_count', 'Total instruction count', 'chart_c
         plt.plot(OPTS, [totals.loc[(c, o), metric] for o in OPTS], marker='o', label=c)
     plt.title(title + ' by optimization level')
     plt.xlabel('GCC level'); plt.ylabel(metric); plt.legend(); plt.grid(alpha=0.3)
-    plt.tight_layout(); plt.savefig(fname, dpi=200); plt.close()
+    plt.tight_layout(); plt.savefig(fig(fname), dpi=200); plt.close()
 
 labels = [f'{c}\n{o}' for c in CFGS for o in OPTS]
 bottom = np.zeros(len(labels))
@@ -70,10 +71,10 @@ for cat in CATS:
     bottom += vals
 plt.ylabel('% of instructions'); plt.title('Instruction mix')
 plt.legend(bbox_to_anchor=(1.01, 1), loc='upper left'); plt.tight_layout()
-plt.savefig('chart_mix.png', dpi=200); plt.close()
+plt.savefig(fig('chart_mix.png'), dpi=200); plt.close()
 
 p = pivot('instr_count')[['O2']].unstack('config')['O2'][CFGS]
 p.plot(kind='bar', figsize=(10, 4), title='Instruction count at -O2 per benchmark')
-plt.ylabel('instructions'); plt.tight_layout(); plt.savefig('chart_bench_O2.png', dpi=200); plt.close()
+plt.ylabel('instructions'); plt.tight_layout(); plt.savefig(fig('chart_bench_O2.png'), dpi=200); plt.close()
 
 print('Wrote summary.xlsx and 4 PNG charts')
